@@ -1,0 +1,16 @@
+<?php $pageTitle='View Equipment'; 
+require 'include/header.php'; 
+$id=(int)($_GET['id']??0);
+$s=$con->prepare('SELECT e.*,l.lab_name,l.lab_code,t.type_name,t.type_code FROM equipment e JOIN labs l ON l.id=e.lab_id JOIN equipment_types t ON t.id=e.equipment_type_id WHERE e.id=?');$s->bind_param('i',$id);$s->execute();$e=$s->get_result()->fetch_assoc();if(!$e){die('Equipment not found.');}$m=$con->prepare('SELECT * FROM equipment_maintenance WHERE equipment_id=? ORDER BY maintenance_date DESC,id DESC');$m->bind_param('i',$id);$m->execute();$history=$m->get_result(); ?>
+<div class="flex flex-wrap justify-between gap-3 mb-5">
+    <div><h1 class="text-3xl font-bold"><?= htmlspecialchars($e['itemno']) ?></h1>
+    <p class="text-slate-500"><?= htmlspecialchars($e['description_model']) ?> • <?= htmlspecialchars($e['lab_name']) ?></p></div>
+    <div class="flex gap-2">
+    <a href="generate_qr.php?id=<?= $id ?>" class="bg-emerald-600 text-white px-4 py-4 rounded-lg">Generate QR</a>
+    <a href="edit_equipment.php?id=<?= $id ?>" class="bg-indigo-600 text-white px-4 py-4 rounded-lg">Edit</a>
+    <a href="export_equipment_full_pdf.php?id=<?= $id ?>"target="_blank"class="bg-red-600 text-white px-4 py-4 rounded-lg">Export Full PDF</a>
+    
+    </div>
+    </div>
+    <div class="bg-white rounded-xl shadow p-6"><div class="grid md:grid-cols-3 gap-4"><?php foreach([['Asset ID',$e['itemno']],['Lab',$e['lab_name']],['Type',$e['type_name']],['Quantity',str_pad((string)($e['qty']??1),2,'0',STR_PAD_LEFT)],['Description / Model',$e['description_model']],['IB No',$e['ib_no']],['Serial No',$e['serial_no']],['HDD',$e['hdd']],['RAM',$e['ram']],['Processor',$e['processor']],['Location',$e['location']],['Purchase Date',$e['purchase_date']],['Warranty',$e['warranty_expiry']],['Status',$e['status']]] as $x): ?><div class="border rounded-lg p-3"><div class="text-xs uppercase text-slate-400 font-semibold"><?= $x[0] ?></div><div class="font-medium mt-1"><?= htmlspecialchars($x[1]??'') ?></div></div><?php endforeach; ?></div><?php if($e['notes']): ?><div class="mt-5 p-4 bg-slate-50 rounded-lg"><strong>Notes:</strong> <?= nl2br(htmlspecialchars($e['notes'])) ?></div><?php endif; ?></div><div class="mt-6 bg-white rounded-xl shadow overflow-x-auto"><div class="p-5 border-b"><h2 class="text-xl font-bold">Maintenance History</h2></div><table class="w-full text-sm"><thead class="bg-slate-900 text-white"><tr><th class="p-3">Date</th><th class="p-3 text-left">Issue / Observation</th><th class="p-3 text-left">Action Taken</th><th class="p-3 text-left">Parts / Software</th><th class="p-3">Technician</th><th class="p-3">Status</th></tr></thead><tbody><?php while($r=$history->fetch_assoc()): ?><tr class="border-t"><td class="p-3"><?= htmlspecialchars($r['maintenance_date']) ?></td><td class="p-3"><?= nl2br(htmlspecialchars($r['issue_observation'])) ?></td><td class="p-3"><?= nl2br(htmlspecialchars($r['action_taken'])) ?></td><td class="p-3"><?= htmlspecialchars($r['parts_software']) ?></td><td class="p-3"><?= htmlspecialchars($r['technician']) ?></td><td class="p-3"><?= htmlspecialchars($r['status']) ?></td></tr><?php endwhile; ?></tbody></table></div>
+<?php require 'include/footer.php'; ?>

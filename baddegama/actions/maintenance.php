@@ -1,0 +1,6 @@
+<?php 
+
+require '../include/auth.php';
+
+
+if($_SERVER['REQUEST_METHOD']!=='POST')exit('Invalid request.');$action=$_POST['action']??'';$eid=(int)($_POST['equipment_id']??0);bdg_require_equipment($eid);if($action==='save'){$date=$_POST['maintenance_date']?:date('Y-m-d');$issue=trim($_POST['issue_observation']??'');$taken=trim($_POST['action_taken']??'');$parts=trim($_POST['parts_software']??'');$tech=trim($_POST['technician']??'');$cost=max(0,(float)($_POST['maintenance_cost']??0));$status=$_POST['status']??'Completed';$remarks=trim($_POST['remarks']??'');$s=$con->prepare('INSERT INTO equipment_maintenance(equipment_id,maintenance_date,issue_observation,action_taken,parts_software,technician,maintenance_cost,status,remarks) VALUES(?,?,?,?,?,?,?,?,?)');$s->bind_param('isssssdss',$eid,$date,$issue,$taken,$parts,$tech,$cost,$status,$remarks);$s->execute();$s->close();header('Location:/baddegama/maintenance.php?equipment_id='.$eid.'&msg=Maintenance record added');exit;}if($action==='delete'){bdg_require_admin();$id=(int)($_POST['id']??0);$s=$con->prepare('DELETE FROM equipment_maintenance WHERE id=? AND equipment_id=?');$s->bind_param('ii',$id,$eid);$s->execute();$s->close();header('Location:/baddegama/maintenance.php?equipment_id='.$eid.'&msg=Maintenance record deleted');exit;}exit('Invalid action.');

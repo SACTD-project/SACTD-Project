@@ -1,0 +1,5 @@
+STEP 8 SCOPE FIX
+
+For a course with exactly one active physical lab, an instructor assigned to that course automatically gets that lab's equipment.
+For a course with multiple active labs, explicit Instructor -> Lab assignment is required.
+This preserves the ICT two-lab/two-instructor separation while allowing Software Developer's single lab to appear from the existing course assignment.

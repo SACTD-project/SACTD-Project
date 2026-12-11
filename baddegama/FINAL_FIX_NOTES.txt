@@ -1,0 +1,11 @@
+STEP 8 FINAL FIX
+
+Fixes:
+1. Admin sessions from the existing admin table are now recognized by the permission layer using bdg_role=admin.
+2. bdg_staff_id is recognized for instructor identity resolution.
+3. labs.php loads auth.php before checking admin permission (fixes HTTP 500).
+4. Dashboard, Equipment and Maintenance now use the same single-lab fallback logic.
+5. Admin retains all equipment/lab/maintenance access.
+6. Instructor retains access only to assigned labs; if an assigned course has exactly one active lab, that lab is automatically accessible.
+
+No SQL changes required. Backup live files before upload.

@@ -1,0 +1,84 @@
+/* NVTI Baddegama Official Theme Styling */
+.nav-bg {
+    background-color: #7c1c20;
+}
+
+/* Nav hover border animation effect */
+.nav-hover-border {
+    padding: 8px 12px;
+    border: 2px solid transparent; 
+    transition: border-color 0.3s ease, color 0.3s ease, background-color 0.3s ease;
+}
+
+.nav-hover-border:hover {
+    background-color: transparent !important;
+    border-color: white; 
+    color: white !important;
+}
+
+.nav-active {
+    border-bottom: 2px solid white !important;
+    font-weight: 600;
+}
+
+.register-cta:hover {
+    background-color: #7c1c20 !important;
+}
+
+@media (min-width: 768px) {
+    .nav-link-desktop {
+        padding: 0 0;
+    }
+
+    .nav-link-desktop:hover {
+        padding: 2px 4px;
+    }
+
+    .nav-hover-border.md\:p-0 {
+        padding: 6px 10px;
+        border: 2px solid transparent;
+    }
+
+    .nav-hover-border:hover.md\:p-0 {
+        padding: 6px 10px;
+        border-color: white;
+    }
+    
+    .nav-link-with-border:hover,
+    .register-cta:hover {
+        border-radius: 0.5rem;
+    }
+}
+
+/* Primary color palette */
+.text-primary {
+    color: #7c1c20;
+}
+
+.bg-primary {
+    background-color: #7c1c20;
+}
+
+.border-primary {
+    border-color: #7c1c20;
+}
+
+.hover-primary:hover {
+    background-color: #7c1c20;
+    color: white;
+}
+
+/* Card & Image hover styling for events */
+.event-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.event-card:hover {
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+}
+
+.event-image-zoom {
+    transition: transform 0.3s ease;
+}
+.event-image-zoom:hover {
+    transform: scale(1.02);
+}

@@ -1,0 +1,74 @@
+[17-Aug-2026 10:01:28 UTC] PHP Warning:  require_once(../include/connection.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/admin/equipment/maintenance.php on line 6
+[17-Aug-2026 10:01:28 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '../include/connection.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/admin/equipment/maintenance.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/admin/equipment/maintenance.php on line 6
+[17-Aug-2026 10:02:13 UTC] PHP Warning:  require_once(../include/connection.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/admin/equipment/maintenance.php on line 6
+[17-Aug-2026 10:02:13 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '../include/connection.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/admin/equipment/maintenance.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/admin/equipment/maintenance.php on line 6
+[17-Aug-2026 10:41:52 UTC] PHP Warning:  require_once(../include/connection.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/admin/equipment/maintenance.php on line 6
+[17-Aug-2026 10:41:52 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '../include/connection.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/admin/equipment/maintenance.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/admin/equipment/maintenance.php on line 6
+[17-Aug-2026 10:42:05 UTC] PHP Warning:  require_once(../include/connection.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/admin/equipment/maintenance.php on line 6
+[17-Aug-2026 10:42:05 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '../include/connection.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/admin/equipment/maintenance.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/admin/equipment/maintenance.php on line 6
+[17-Aug-2026 10:48:24 UTC] PHP Warning:  require_once(../include/connection.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/admin/equipment/maintenance.php on line 6
+[17-Aug-2026 10:48:24 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '../include/connection.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/admin/equipment/maintenance.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/admin/equipment/maintenance.php on line 6
+[17-Aug-2026 10:49:39 UTC] PHP Warning:  require_once(../include/connection.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/admin/equipment/maintenance.php on line 6
+[17-Aug-2026 10:49:39 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '../include/connection.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/admin/equipment/maintenance.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/admin/equipment/maintenance.php on line 6
+[17-Aug-2026 11:39:10 UTC] PHP Warning:  require_once(../include/connection.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/admin/equipment/maintenance.php on line 6
+[17-Aug-2026 11:39:10 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '../include/connection.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/admin/equipment/maintenance.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/admin/equipment/maintenance.php on line 6
+[17-Aug-2026 11:39:33 UTC] PHP Warning:  require_once(../include/connection.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/admin/equipment/maintenance.php on line 6
+[17-Aug-2026 11:39:33 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '../include/connection.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/admin/equipment/maintenance.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/admin/equipment/maintenance.php on line 6
+[18-Aug-2026 09:47:49 UTC] PHP Warning:  require_once(../include/connection.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/admin/equipment/maintenance.php on line 6
+[18-Aug-2026 09:47:49 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '../include/connection.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/admin/equipment/maintenance.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/admin/equipment/maintenance.php on line 6
+[18-Aug-2026 15:09:14 UTC] PHP Warning:  Undefined variable $equipment in /home/nvtibadde/public_html/admin/equipment/add_equipment.php on line 2
+[18-Aug-2026 15:09:14 UTC] PHP Warning:  Trying to access array offset on null in /home/nvtibadde/public_html/admin/equipment/add_equipment.php on line 2
+[18-Aug-2026 15:11:18 UTC] PHP Warning:  Undefined variable $equipment in /home/nvtibadde/public_html/admin/equipment/add_equipment.php on line 2
+[18-Aug-2026 15:11:18 UTC] PHP Warning:  Trying to access array offset on null in /home/nvtibadde/public_html/admin/equipment/add_equipment.php on line 2
+[21-Aug-2026 15:08:34 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'nvtibadde_vta_baddegama.maintenance' doesn't exist in /home/nvtibadde/public_html/admin/equipment/maintenance.php:326
+Stack trace:
+#0 /home/nvtibadde/public_html/admin/equipment/maintenance.php(326): mysqli->prepare()
+#1 {main}
+  thrown in /home/nvtibadde/public_html/admin/equipment/maintenance.php on line 326
+[21-Aug-2026 15:08:43 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'nvtibadde_vta_baddegama.maintenance' doesn't exist in /home/nvtibadde/public_html/admin/equipment/maintenance.php:297
+Stack trace:
+#0 /home/nvtibadde/public_html/admin/equipment/maintenance.php(297): mysqli->prepare()
+#1 {main}
+  thrown in /home/nvtibadde/public_html/admin/equipment/maintenance.php on line 297
+[21-Aug-2026 15:09:57 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'nvtibadde_vta_baddegama.maintenance' doesn't exist in /home/nvtibadde/public_html/admin/equipment/maintenance.php:326
+Stack trace:
+#0 /home/nvtibadde/public_html/admin/equipment/maintenance.php(326): mysqli->prepare()
+#1 {main}
+  thrown in /home/nvtibadde/public_html/admin/equipment/maintenance.php on line 326
+[21-Aug-2026 15:10:05 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'nvtibadde_vta_baddegama.maintenance' doesn't exist in /home/nvtibadde/public_html/admin/equipment/maintenance.php:326
+Stack trace:
+#0 /home/nvtibadde/public_html/admin/equipment/maintenance.php(326): mysqli->prepare()
+#1 {main}
+  thrown in /home/nvtibadde/public_html/admin/equipment/maintenance.php on line 326
+[21-Aug-2026 15:14:12 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'nvtibadde_vta_baddegama.maintenance' doesn't exist in /home/nvtibadde/public_html/admin/equipment/maintenance.php:326
+Stack trace:
+#0 /home/nvtibadde/public_html/admin/equipment/maintenance.php(326): mysqli->prepare()
+#1 {main}
+  thrown in /home/nvtibadde/public_html/admin/equipment/maintenance.php on line 326

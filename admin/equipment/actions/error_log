@@ -1,0 +1,10 @@
+[17-Aug-2026 07:48:52 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate entry 'NVTI-BDG-SD-PC-01' for key 'itemno' in /home/nvtibadde/public_html/admin/equipment/actions/equipment_action.php:20
+Stack trace:
+#0 /home/nvtibadde/public_html/admin/equipment/actions/equipment_action.php(20): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home/nvtibadde/public_html/admin/equipment/actions/equipment_action.php on line 20
+[17-Aug-2026 07:49:32 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate entry 'NVTI-BDG-SD-PC-01' for key 'itemno' in /home/nvtibadde/public_html/admin/equipment/actions/equipment_action.php:20
+Stack trace:
+#0 /home/nvtibadde/public_html/admin/equipment/actions/equipment_action.php(20): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home/nvtibadde/public_html/admin/equipment/actions/equipment_action.php on line 20

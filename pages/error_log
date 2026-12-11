@@ -1,0 +1,102 @@
+[23-Aug-2026 13:45:06 UTC] PHP Warning:  require_once(/home/nvtibadde/public_html/include/auth.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/include/header.php on line 2
+[23-Aug-2026 13:45:06 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nvtibadde/public_html/include/auth.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/include/header.php:2
+Stack trace:
+#0 /home/nvtibadde/public_html/pages/index.php(1): include_once()
+#1 {main}
+  thrown in /home/nvtibadde/public_html/include/header.php on line 2
+[23-Aug-2026 13:58:07 UTC] PHP Warning:  require_once(/home/nvtibadde/public_html/include/auth.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/include/header.php on line 2
+[23-Aug-2026 13:58:07 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nvtibadde/public_html/include/auth.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/include/header.php:2
+Stack trace:
+#0 /home/nvtibadde/public_html/pages/index.php(1): include_once()
+#1 {main}
+  thrown in /home/nvtibadde/public_html/include/header.php on line 2
+[23-Aug-2026 14:05:13 UTC] PHP Warning:  require_once(/home/nvtibadde/public_html/include/auth.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/include/header.php on line 2
+[23-Aug-2026 14:05:13 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nvtibadde/public_html/include/auth.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/include/header.php:2
+Stack trace:
+#0 /home/nvtibadde/public_html/pages/index.php(1): include_once()
+#1 {main}
+  thrown in /home/nvtibadde/public_html/include/header.php on line 2
+[23-Aug-2026 14:05:17 UTC] PHP Warning:  require_once(/home/nvtibadde/public_html/include/auth.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/include/header.php on line 2
+[23-Aug-2026 14:05:17 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nvtibadde/public_html/include/auth.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/include/header.php:2
+Stack trace:
+#0 /home/nvtibadde/public_html/pages/index.php(1): include_once()
+#1 {main}
+  thrown in /home/nvtibadde/public_html/include/header.php on line 2
+[23-Aug-2026 14:05:26 UTC] PHP Warning:  require_once(/home/nvtibadde/public_html/include/auth.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/include/header.php on line 2
+[23-Aug-2026 14:05:26 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nvtibadde/public_html/include/auth.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/include/header.php:2
+Stack trace:
+#0 /home/nvtibadde/public_html/pages/success_stories.php(3): include_once()
+#1 {main}
+  thrown in /home/nvtibadde/public_html/include/header.php on line 2
+[23-Aug-2026 14:07:49 UTC] PHP Warning:  require_once(/home/nvtibadde/public_html/include/auth.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/include/header.php on line 2
+[23-Aug-2026 14:07:49 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nvtibadde/public_html/include/auth.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/include/header.php:2
+Stack trace:
+#0 /home/nvtibadde/public_html/pages/index.php(1): include_once()
+#1 {main}
+  thrown in /home/nvtibadde/public_html/include/header.php on line 2
+[23-Aug-2026 14:08:55 UTC] PHP Warning:  require_once(/home/nvtibadde/public_html/include/auth.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/include/header.php on line 2
+[23-Aug-2026 14:08:55 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nvtibadde/public_html/include/auth.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/include/header.php:2
+Stack trace:
+#0 /home/nvtibadde/public_html/pages/index.php(1): include_once()
+#1 {main}
+  thrown in /home/nvtibadde/public_html/include/header.php on line 2
+[23-Aug-2026 14:10:24 UTC] PHP Warning:  require_once(/home/nvtibadde/public_html/include/auth.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/include/header.php on line 2
+[23-Aug-2026 14:10:24 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nvtibadde/public_html/include/auth.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/include/header.php:2
+Stack trace:
+#0 /home/nvtibadde/public_html/pages/index.php(1): include_once()
+#1 {main}
+  thrown in /home/nvtibadde/public_html/include/header.php on line 2
+[23-Aug-2026 14:23:33 UTC] PHP Warning:  require_once(/home/nvtibadde/public_html/include/auth.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/include/header.php on line 2
+[23-Aug-2026 14:23:33 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nvtibadde/public_html/include/auth.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/include/header.php:2
+Stack trace:
+#0 /home/nvtibadde/public_html/pages/index.php(1): include_once()
+#1 {main}
+  thrown in /home/nvtibadde/public_html/include/header.php on line 2
+[23-Aug-2026 14:28:43 UTC] PHP Warning:  include_once(../include/header.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/pages/index.php on line 1
+[23-Aug-2026 14:28:43 UTC] PHP Warning:  include_once(): Failed opening '../include/header.php' for inclusion (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/pages/index.php on line 1
+[23-Aug-2026 14:28:43 UTC] PHP Warning:  include_once(../include/footer.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/pages/index.php on line 479
+[23-Aug-2026 14:28:43 UTC] PHP Warning:  include_once(): Failed opening '../include/footer.php' for inclusion (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/pages/index.php on line 479
+[25-Aug-2026 15:06:46 UTC] PHP Warning:  Cannot modify header information - headers already sent by (output started at /home/nvtibadde/public_html/include/header.php:22) in /home/nvtibadde/public_html/pages/course_details.php on line 8
+[27-Aug-2026 07:54:58 UTC] PHP Warning:  Trying to access array offset on null in /home/nvtibadde/public_html/pages/course_details.php on line 131
+[08-Sep-2026 16:50:32 UTC] PHP Warning:  Trying to access array offset on null in /home/nvtibadde/public_html/pages/course_details.php on line 131
+[16-Sep-2026 11:56:58 UTC] PHP Warning:  Trying to access array offset on null in /home/nvtibadde/public_html/pages/course_details.php on line 131
+[20-Sep-2026 07:46:49 UTC] PHP Warning:  Trying to access array offset on null in /home/nvtibadde/public_html/pages/course_details.php on line 131
+[02-Oct-2026 04:00:29 UTC] PHP Warning:  Cannot modify header information - headers already sent by (output started at /home/nvtibadde/public_html/include/header.php:22) in /home/nvtibadde/public_html/pages/course_details.php on line 8
+[06-Oct-2026 21:44:51 UTC] PHP Warning:  Trying to access array offset on null in /home/nvtibadde/public_html/pages/course_details.php on line 131
+[14-Oct-2026 14:40:32 UTC] PHP Warning:  Cannot modify header information - headers already sent by (output started at /home/nvtibadde/public_html/include/header.php:22) in /home/nvtibadde/public_html/pages/course_details.php on line 8
+[27-Oct-2026 04:52:02 UTC] PHP Warning:  Trying to access array offset on null in /home/nvtibadde/public_html/pages/course_details.php on line 131
+[15-Nov-2026 01:16:44 UTC] PHP Warning:  Cannot modify header information - headers already sent by (output started at /home/nvtibadde/public_html/include/header.php:22) in /home/nvtibadde/public_html/pages/course_details.php on line 8
+[16-Nov-2026 09:10:21 UTC] PHP Warning:  Trying to access array offset on null in /home/nvtibadde/public_html/pages/course_details.php on line 131
+[20-Nov-2026 06:53:25 UTC] PHP Warning:  require_once(/home/nvtibadde/public_html/pages/../include/db.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/pages/events.php on line 8
+[20-Nov-2026 06:53:25 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nvtibadde/public_html/pages/../include/db.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/pages/events.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/pages/events.php on line 8
+[20-Nov-2026 06:56:39 UTC] PHP Warning:  Undefined variable $pdo in /home/nvtibadde/public_html/pages/events.php on line 12
+[20-Nov-2026 06:56:39 UTC] PHP Fatal error:  Uncaught Error: Call to a member function query() on null in /home/nvtibadde/public_html/pages/events.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/pages/events.php on line 12
+[20-Nov-2026 06:56:42 UTC] PHP Warning:  Undefined variable $pdo in /home/nvtibadde/public_html/pages/events.php on line 12
+[20-Nov-2026 06:56:42 UTC] PHP Fatal error:  Uncaught Error: Call to a member function query() on null in /home/nvtibadde/public_html/pages/events.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/pages/events.php on line 12
+[20-Nov-2026 06:56:45 UTC] PHP Warning:  Undefined variable $pdo in /home/nvtibadde/public_html/pages/events.php on line 12
+[20-Nov-2026 06:56:45 UTC] PHP Fatal error:  Uncaught Error: Call to a member function query() on null in /home/nvtibadde/public_html/pages/events.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/pages/events.php on line 12
+[20-Nov-2026 06:58:39 UTC] PHP Warning:  Undefined variable $pdo in /home/nvtibadde/public_html/pages/events.php on line 12
+[20-Nov-2026 06:58:39 UTC] PHP Fatal error:  Uncaught Error: Call to a member function query() on null in /home/nvtibadde/public_html/pages/events.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/pages/events.php on line 12
+[23-Nov-2026 10:31:19 UTC] PHP Warning:  Trying to access array offset on null in /home/nvtibadde/public_html/pages/course_details.php on line 131
+[27-Nov-2026 07:59:03 UTC] PHP Warning:  Cannot modify header information - headers already sent by (output started at /home/nvtibadde/public_html/include/header.php:22) in /home/nvtibadde/public_html/pages/course_details.php on line 8
+[27-Nov-2026 08:00:05 UTC] PHP Warning:  Cannot modify header information - headers already sent by (output started at /home/nvtibadde/public_html/include/header.php:22) in /home/nvtibadde/public_html/pages/course_details.php on line 8
+[27-Nov-2026 08:01:05 UTC] PHP Warning:  Cannot modify header information - headers already sent by (output started at /home/nvtibadde/public_html/include/header.php:22) in /home/nvtibadde/public_html/pages/course_details.php on line 8
+[02-Dec-2026 07:13:21 UTC] PHP Parse error:  syntax error, unexpected token "<" in /home/nvtibadde/public_html/pages/gallery.php on line 291
+[02-Dec-2026 07:13:27 UTC] PHP Parse error:  syntax error, unexpected token "<" in /home/nvtibadde/public_html/pages/gallery.php on line 291
+[02-Dec-2026 07:15:01 UTC] PHP Parse error:  syntax error, unexpected token "<" in /home/nvtibadde/public_html/pages/gallery.php on line 285
+[02-Dec-2026 07:15:04 UTC] PHP Parse error:  syntax error, unexpected token "<" in /home/nvtibadde/public_html/pages/gallery.php on line 285

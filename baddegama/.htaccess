@@ -1,0 +1,6 @@
+RewriteEngine On
+
+# Public QR route: /baddegama/?itemno=ASSET-ID
+# Only requests containing itemno are routed to the public QR view.
+RewriteCond %{QUERY_STRING} (^|&)itemno=[^&]+(&|$) [NC]
+RewriteRule ^$ qr_public.php [L]

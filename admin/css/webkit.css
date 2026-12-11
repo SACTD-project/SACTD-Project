@@ -1,0 +1,108 @@
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #d1d5db;
+    /* gray-300 */
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: #9ca3af;
+    /* gray-400 */
+}
+
+::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+/* Apply Inter font */
+html {
+    font-family: 'Inter', sans-serif;
+}
+
+/* ---------- Dark mode (driven by the .dark class on <html>) ---------- */
+html.dark {
+    color-scheme: dark;
+}
+
+html.dark body {
+    background-color: #0f172a;
+    color: #e2e8f0;
+}
+
+/* Surfaces */
+html.dark .bg-white { background-color: #1e293b !important; }
+html.dark .bg-gray-50 { background-color: #172033 !important; }
+html.dark .bg-gray-100 { background-color: #0f172a !important; }
+html.dark .bg-gray-200 { background-color: #23324a !important; }
+html.dark .bg-slate-100 { background-color: #172033 !important; }
+html.dark .bg-slate-800 { background-color: #111c30 !important; }
+html.dark .bg-slate-900 { background-color: #0b1220 !important; }
+
+/* Text */
+html.dark .text-gray-900 { color: #f1f5f9 !important; }
+html.dark .text-gray-800 { color: #e2e8f0 !important; }
+html.dark .text-gray-700 { color: #cbd5e1 !important; }
+html.dark .text-gray-600 { color: #a9b7c9 !important; }
+html.dark .text-gray-500 { color: #94a3b8 !important; }
+html.dark .text-gray-400 { color: #64748b !important; }
+html.dark .text-black { color: #f1f5f9 !important; }
+
+/* Borders / dividers */
+html.dark .border-gray-100,
+html.dark .border-gray-200,
+html.dark .border-gray-300 { border-color: #334155 !important; }
+html.dark .divide-gray-100 > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-gray-200 > :not([hidden]) ~ :not([hidden]) { border-color: #334155 !important; }
+
+/* Tables */
+html.dark .bg-white thead,
+html.dark thead.bg-gray-50 { background-color: #172033 !important; }
+html.dark tr:hover.bg-gray-50 { background-color: #1b2942 !important; }
+
+/* Form controls */
+html.dark input,
+html.dark select,
+html.dark textarea {
+    background-color: #111c30;
+    color: #e2e8f0;
+    border-color: #334155;
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+    color: #64748b;
+}
+
+/* Soften heavy shadows for the dark palette */
+html.dark .shadow-md,
+html.dark .shadow-lg,
+html.dark .shadow-2xl {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+}
+
+/* Scrollbars adapt to the theme */
+html.dark ::-webkit-scrollbar-thumb {
+    background-color: #334155;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+    background-color: #475569;
+}
+
+/* ---------- Responsive helpers ---------- */
+@media (max-width: 1024px) {
+    /* Let wide tables scroll inside the content area instead of breaking the page. */
+    #main-content {
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 640px) {
+    #main-content {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}

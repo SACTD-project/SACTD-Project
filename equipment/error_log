@@ -1,0 +1,143 @@
+[17-Aug-2026 05:32:02 UTC] PHP Warning:  Undefined variable $conn in /home/nvtibadde/public_html/exeiupment/index.php on line 13
+[17-Aug-2026 05:32:02 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/nvtibadde/public_html/exeiupment/index.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/exeiupment/index.php on line 13
+[17-Aug-2026 05:33:36 UTC] PHP Warning:  Undefined variable $conn in /home/nvtibadde/public_html/exeiupment/index.php on line 13
+[17-Aug-2026 05:33:36 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/nvtibadde/public_html/exeiupment/index.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/exeiupment/index.php on line 13
+[17-Aug-2026 05:39:37 UTC] PHP Warning:  Undefined variable $conn in /home/nvtibadde/public_html/exeiupment/index.php on line 13
+[17-Aug-2026 05:39:37 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/nvtibadde/public_html/exeiupment/index.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/exeiupment/index.php on line 13
+[17-Aug-2026 05:44:28 UTC] PHP Warning:  Undefined variable $conn in /home/nvtibadde/public_html/exeiupment/index.php on line 13
+[17-Aug-2026 05:44:28 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/nvtibadde/public_html/exeiupment/index.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/exeiupment/index.php on line 13
+[17-Aug-2026 05:45:44 UTC] PHP Warning:  Undefined variable $conn in /home/nvtibadde/public_html/exeiupment/index.php on line 14
+[17-Aug-2026 05:45:44 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/nvtibadde/public_html/exeiupment/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/exeiupment/index.php on line 14
+[17-Aug-2026 05:46:24 UTC] PHP Warning:  Undefined variable $conn in /home/nvtibadde/public_html/exeiupment/index.php on line 14
+[17-Aug-2026 05:46:24 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/nvtibadde/public_html/exeiupment/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/exeiupment/index.php on line 14
+[17-Aug-2026 05:50:07 UTC] PHP Warning:  Undefined variable $conn in /home/nvtibadde/public_html/exeiupment/index.php on line 14
+[17-Aug-2026 05:50:07 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/nvtibadde/public_html/exeiupment/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/exeiupment/index.php on line 14
+[17-Aug-2026 05:56:44 UTC] PHP Warning:  Undefined variable $conn in /home/nvtibadde/public_html/exeiupment/index.php on line 14
+[17-Aug-2026 05:56:44 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/nvtibadde/public_html/exeiupment/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/exeiupment/index.php on line 14
+[20-Aug-2026 10:26:53 UTC] PHP Warning:  Undefined variable $conn in /home/nvtibadde/public_html/exeiupment/index.php on line 26
+[20-Aug-2026 10:26:53 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/nvtibadde/public_html/exeiupment/index.php:26
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/exeiupment/index.php on line 26
+[20-Aug-2026 10:26:56 UTC] PHP Warning:  Undefined variable $conn in /home/nvtibadde/public_html/exeiupment/index.php on line 26
+[20-Aug-2026 10:26:56 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/nvtibadde/public_html/exeiupment/index.php:26
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/exeiupment/index.php on line 26
+[20-Aug-2026 10:27:04 UTC] PHP Warning:  Undefined variable $conn in /home/nvtibadde/public_html/exeiupment/index.php on line 26
+[20-Aug-2026 10:27:04 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/nvtibadde/public_html/exeiupment/index.php:26
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/exeiupment/index.php on line 26
+[20-Aug-2026 10:28:38 UTC] PHP Warning:  Undefined variable $conn in /home/nvtibadde/public_html/exeiupment/index.php on line 26
+[20-Aug-2026 10:28:38 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/nvtibadde/public_html/exeiupment/index.php:26
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/exeiupment/index.php on line 26
+[20-Aug-2026 10:29:47 UTC] PHP Warning:  Undefined variable $conn in /home/nvtibadde/public_html/exeiupment/index.php on line 26
+[20-Aug-2026 10:29:47 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/nvtibadde/public_html/exeiupment/index.php:26
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/exeiupment/index.php on line 26
+[20-Aug-2026 10:29:53 UTC] PHP Warning:  Undefined variable $conn in /home/nvtibadde/public_html/exeiupment/index.php on line 26
+[20-Aug-2026 10:29:53 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/nvtibadde/public_html/exeiupment/index.php:26
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/exeiupment/index.php on line 26
+[20-Aug-2026 10:32:21 UTC] PHP Warning:  Undefined variable $conn in /home/nvtibadde/public_html/exeiupment/index.php on line 60
+[20-Aug-2026 10:32:21 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/nvtibadde/public_html/exeiupment/index.php:60
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/exeiupment/index.php on line 60
+[20-Aug-2026 10:46:09 UTC] PHP Warning:  Undefined variable $conn in /home/nvtibadde/public_html/exeiupment/index.php on line 26
+[20-Aug-2026 10:46:09 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/nvtibadde/public_html/exeiupment/index.php:26
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/exeiupment/index.php on line 26
+[20-Aug-2026 10:47:03 UTC] PHP Warning:  Undefined variable $conn in /home/nvtibadde/public_html/exeiupment/index.php on line 149
+[20-Aug-2026 10:47:03 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/nvtibadde/public_html/exeiupment/index.php:149
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/exeiupment/index.php on line 149
+[20-Aug-2026 10:47:08 UTC] PHP Warning:  Undefined variable $conn in /home/nvtibadde/public_html/exeiupment/index.php on line 149
+[20-Aug-2026 10:47:08 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/nvtibadde/public_html/exeiupment/index.php:149
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/exeiupment/index.php on line 149
+[21-Aug-2026 04:39:20 UTC] PHP Warning:  Undefined variable $conn in /home/nvtibadde/public_html/equipment/index.php on line 26
+[21-Aug-2026 04:39:20 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/nvtibadde/public_html/equipment/index.php:26
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/equipment/index.php on line 26
+[24-Aug-2026 17:48:48 UTC] PHP Warning:  require_once(/home/nvtibadde/public_html/equipment/include/connection.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/equipment/qr.php on line 11
+[24-Aug-2026 17:48:48 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nvtibadde/public_html/equipment/include/connection.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/equipment/qr.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/equipment/qr.php on line 11
+[24-Aug-2026 17:49:15 UTC] PHP Warning:  require_once(/home/nvtibadde/public_html/equipment/include/connection.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/equipment/qr.php on line 11
+[24-Aug-2026 17:49:15 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nvtibadde/public_html/equipment/include/connection.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/equipment/qr.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/equipment/qr.php on line 11
+[24-Aug-2026 17:50:14 UTC] PHP Warning:  require_once(/home/nvtibadde/public_html/equipment/include/connection.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/equipment/qr.php on line 11
+[24-Aug-2026 17:50:14 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nvtibadde/public_html/equipment/include/connection.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/equipment/qr.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/equipment/qr.php on line 11
+[01-Sep-2026 04:53:06 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function e() in /home/nvtibadde/public_html/equipment/index.php:273
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/equipment/index.php on line 273
+[02-Sep-2026 17:28:03 UTC] PHP Warning:  require_once(/home/nvtibadde/public_html/equipment/include/connection.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/equipment/qr.php on line 11
+[02-Sep-2026 17:28:03 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nvtibadde/public_html/equipment/include/connection.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/equipment/qr.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/equipment/qr.php on line 11
+[02-Sep-2026 17:30:41 UTC] PHP Warning:  require_once(/home/nvtibadde/public_html/equipment/include/connection.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/equipment/qr.php on line 11
+[02-Sep-2026 17:30:41 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nvtibadde/public_html/equipment/include/connection.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/equipment/qr.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/equipment/qr.php on line 11
+[02-Sep-2026 17:30:42 UTC] PHP Warning:  require_once(/home/nvtibadde/public_html/equipment/include/connection.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/equipment/qr.php on line 11
+[02-Sep-2026 17:30:42 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nvtibadde/public_html/equipment/include/connection.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/equipment/qr.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/equipment/qr.php on line 11
+[02-Sep-2026 17:30:43 UTC] PHP Warning:  require_once(/home/nvtibadde/public_html/equipment/include/connection.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/equipment/qr.php on line 11
+[02-Sep-2026 17:30:43 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nvtibadde/public_html/equipment/include/connection.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/equipment/qr.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/equipment/qr.php on line 11
+[02-Sep-2026 17:30:43 UTC] PHP Warning:  require_once(/home/nvtibadde/public_html/equipment/include/connection.php): Failed to open stream: No such file or directory in /home/nvtibadde/public_html/equipment/qr.php on line 11
+[02-Sep-2026 17:30:43 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nvtibadde/public_html/equipment/include/connection.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nvtibadde/public_html/equipment/qr.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/equipment/qr.php on line 11
+[02-Sep-2026 17:52:48 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function e() in /home/nvtibadde/public_html/equipment/index.php:334
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/equipment/index.php on line 334

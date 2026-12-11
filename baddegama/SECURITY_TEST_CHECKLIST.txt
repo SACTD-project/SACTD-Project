@@ -1,0 +1,5 @@
+ADMIN: full View/Edit/Delete/Maintenance/CSV/PDF.
+INSTRUCTOR: only instructor_labs equipment; direct URL/POST tampering must return 403.
+OFFICE/STORE: requires database/office_scope_migration.sql, then staff_offices + equipment.office_id.
+CSV/PDF: backend scope enforced, not merely hidden buttons.
+UI: equipment.php is not redesigned.

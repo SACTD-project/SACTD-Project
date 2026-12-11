@@ -1,0 +1,41 @@
+[31-Aug-2026 19:14:17 UTC] PHP Warning:  Undefined variable $con in /home/nvtibadde/public_html/baddegama/actions/equipment.php on line 28
+[31-Aug-2026 19:14:17 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/nvtibadde/public_html/baddegama/actions/equipment.php:28
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/baddegama/actions/equipment.php on line 28
+[31-Aug-2026 19:14:28 UTC] PHP Warning:  Undefined variable $con in /home/nvtibadde/public_html/baddegama/actions/equipment.php on line 28
+[31-Aug-2026 19:14:28 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/nvtibadde/public_html/baddegama/actions/equipment.php:28
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/baddegama/actions/equipment.php on line 28
+[31-Aug-2026 19:15:54 UTC] PHP Warning:  Undefined variable $con in /home/nvtibadde/public_html/baddegama/actions/equipment.php on line 28
+[31-Aug-2026 19:15:54 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/nvtibadde/public_html/baddegama/actions/equipment.php:28
+Stack trace:
+#0 {main}
+  thrown in /home/nvtibadde/public_html/baddegama/actions/equipment.php on line 28
+[01-Sep-2026 19:01:54 UTC] PHP Fatal error:  Cannot redeclare nvti_can_access_office() (previously declared in /home/nvtibadde/public_html/baddegama/actions/equipment.php:28) in /home/nvtibadde/public_html/baddegama/include/equipment_permission.php on line 278
+[01-Sep-2026 19:05:00 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Column 'lab_id' cannot be null in /home/nvtibadde/public_html/baddegama/actions/equipment.php:458
+Stack trace:
+#0 /home/nvtibadde/public_html/baddegama/actions/equipment.php(458): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home/nvtibadde/public_html/baddegama/actions/equipment.php on line 458
+[01-Sep-2026 19:07:37 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Column 'lab_id' cannot be null in /home/nvtibadde/public_html/baddegama/actions/equipment.php:458
+Stack trace:
+#0 /home/nvtibadde/public_html/baddegama/actions/equipment.php(458): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home/nvtibadde/public_html/baddegama/actions/equipment.php on line 458
+[01-Sep-2026 19:12:23 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Column 'lab_id' cannot be null in /home/nvtibadde/public_html/baddegama/actions/equipment.php:458
+Stack trace:
+#0 /home/nvtibadde/public_html/baddegama/actions/equipment.php(458): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home/nvtibadde/public_html/baddegama/actions/equipment.php on line 458
+[01-Sep-2026 19:14:54 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Column 'lab_id' cannot be null in /home/nvtibadde/public_html/baddegama/actions/equipment.php:460
+Stack trace:
+#0 /home/nvtibadde/public_html/baddegama/actions/equipment.php(460): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home/nvtibadde/public_html/baddegama/actions/equipment.php on line 460
+[01-Sep-2026 19:31:26 UTC] PHP Fatal error:  Uncaught ArgumentCountError: The number of elements in the type definition string must match the number of bind variables in /home/nvtibadde/public_html/baddegama/actions/equipment.php:289
+Stack trace:
+#0 /home/nvtibadde/public_html/baddegama/actions/equipment.php(289): mysqli_stmt->bind_param()
+#1 {main}
+  thrown in /home/nvtibadde/public_html/baddegama/actions/equipment.php on line 289
