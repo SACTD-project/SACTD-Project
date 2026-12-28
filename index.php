@@ -6,33 +6,8 @@ $PAGE_TITLE = 'Home';
 $PAGE_DESC  = 'SACTD is a UNESCO Category 2 Centre in Meepe, Sri Lanka, transforming teacher education across South Asia through training, research and regional partnerships.';
 $ACTIVE     = 'home';
 
-/* Hero carousel slides (real SACTD campus & activity imagery, served locally) */
-$HERO = [
-    [
-        'image' => asset('img/hero-1.jpg'),
-        'tag'   => 'UNESCO Category 2 Centre',
-        'title' => 'Welcome to the South Asian Centre for Teacher Development',
-        'text'  => 'A regional centre dedicated to transforming teacher education across South Asia, contributing to Sustainable Development Goal 4.',
-    ],
-    [
-        'image' => asset('img/hero-2.jpg'),
-        'tag'   => 'Regional Training',
-        'title' => 'Advancing Teacher Development Across South Asia',
-        'text'  => 'Localised, high-quality teacher training that empowers educators through accessible, interactive and multilingual learning.',
-    ],
-    [
-        'image' => asset('img/hero-3.jpg'),
-        'tag'   => 'A decade of expertise',
-        'title' => 'Building Partnerships for Quality Education',
-        'text'  => 'Working with member countries, universities and development partners to strengthen teaching and learning across the region.',
-    ],
-    [
-        'image' => asset('img/hero-4.jpg'),
-        'tag'   => 'Research &amp; Innovation',
-        'title' => 'Evidence-Based Teacher Professional Development',
-        'text'  => 'Research, seminars and workshops that turn evidence into better classroom practice for every learner.',
-    ],
-];
+/* Hero carousel slides (database-driven, configurable via admin panel) */
+$HERO = get_hero_slides();
 
 include __DIR__ . '/includes/header.php';
 ?>

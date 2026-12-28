@@ -3,7 +3,9 @@
  * SACTD Website - Global configuration & helpers
  * South Asian Centre for Teacher Development (UNESCO Category 2 Centre)
  *
- * All site-wide content values are defined here so they can be edited in one place.
+ * All site-wide content values are loaded from the database (site_settings table)
+ * so they can be edited via the admin panel. Hardcoded defaults are used only
+ * as fallbacks when the database is unavailable.
  */
 
 // Prevent direct include duplicates
@@ -11,24 +13,65 @@ if (!defined('SACTD_BOOTSTRAPPED')) {
     define('SACTD_BOOTSTRAPPED', true);
 }
 
-/* ------------------------------------------------------------------
- |  Site identity
- * ------------------------------------------------------------------ */
-const SITE_NAME    = 'South Asian Centre for Teacher Development';
-const SITE_SHORT   = 'SACTD';
-const SITE_TAGLINE = 'UNESCO Category 2 Centre &middot; Meepe, Sri Lanka';
-const SITE_SUB     = 'Educational Research Center &ndash; UNESCO Category 2';
+// ------------------------------------------------------------------
+// Load database connection
+// ------------------------------------------------------------------
+require_once __DIR__ . '/../include/connection.php';
 
-/* ------------------------------------------------------------------
- |  Contact details
- * ------------------------------------------------------------------ */
-const SITE_PHONE   = '+94 11 760 1357';
-const SITE_PHONE_RAW = '+94117601357';
-const SITE_EMAIL   = 'info@sactd.edu.lk';
-const SITE_FB      = 'https://www.facebook.com/sactd.lk';
-const SITE_ADDRESS = 'Meepe, Sri Lanka';
-const SITE_MAP     = 'https://www.google.com/maps?q=Meepe,Sri+Lanka';
-const PROSPECTUS_URL = 'https://sactd.edu.lk/wp-content/uploads/2026/02/SACTD-Prospectus-2026.pdf';
+// ------------------------------------------------------------------
+// Site settings from database (configurable via admin panel)
+// ------------------------------------------------------------------
+$SACTD_SETTINGS = [];
+
+// Default values (used if database is unavailable or row missing)
+$defaults = [
+    'site_name'    => 'South Asian Centre for Teacher Development',
+    'site_short'   => 'SACTD',
+    'site_tagline' => 'UNESCO Category 2 Centre · Meepe, Sri Lanka',
+    'site_sub'     => 'Educational Research Center – UNESCO Category 2',
+    'site_phone'   => '+94 11 760 1357',
+    'site_phone_raw' => '+94117601357',
+    'site_email'   => 'info@sactd.edu.lk',
+    'site_fb'      => 'https://www.facebook.com/sactd.lk',
+    'site_address' => 'Meepe, Padukka, Sri Lanka',
+    'site_map'     => 'https://www.google.com/maps?q=Meepe,Padukka,Sri+Lanka',
+    'prospectus_url' => 'https://sactd.edu.lk/wp-content/uploads/2026/02/SACTD-Prospectus-2026.pdf',
+];
+
+if (isset($con) && !$con->connect_error) {
+    $settings_result = $con->query("SELECT * FROM site_settings WHERE id = 1 LIMIT 1");
+    if ($settings_result && $settings_result->num_rows > 0) {
+        $SACTD_SETTINGS = $settings_result->fetch_assoc();
+    }
+}
+
+// Merge defaults with database values (database wins)
+$SACTD_SETTINGS = array_merge($defaults, $SACTD_SETTINGS);
+
+// Expose as both constants and global variables for full compatibility
+$SITE_NAME      = $SACTD_SETTINGS['site_name'];
+$SITE_SHORT     = $SACTD_SETTINGS['site_short'];
+$SITE_TAGLINE   = $SACTD_SETTINGS['site_tagline'];
+$SITE_SUB       = $SACTD_SETTINGS['site_sub'];
+$SITE_PHONE     = $SACTD_SETTINGS['site_phone'];
+$SITE_PHONE_RAW = $SACTD_SETTINGS['site_phone_raw'];
+$SITE_EMAIL     = $SACTD_SETTINGS['site_email'];
+$SITE_FB        = $SACTD_SETTINGS['site_fb'];
+$SITE_ADDRESS   = $SACTD_SETTINGS['site_address'];
+$SITE_MAP       = $SACTD_SETTINGS['site_map'];
+$PROSPECTUS_URL = $SACTD_SETTINGS['prospectus_url'];
+
+if (!defined('SITE_NAME'))      define('SITE_NAME', $SITE_NAME);
+if (!defined('SITE_SHORT'))     define('SITE_SHORT', $SITE_SHORT);
+if (!defined('SITE_TAGLINE'))   define('SITE_TAGLINE', $SITE_TAGLINE);
+if (!defined('SITE_SUB'))       define('SITE_SUB', $SITE_SUB);
+if (!defined('SITE_PHONE'))     define('SITE_PHONE', $SITE_PHONE);
+if (!defined('SITE_PHONE_RAW')) define('SITE_PHONE_RAW', $SITE_PHONE_RAW);
+if (!defined('SITE_EMAIL'))     define('SITE_EMAIL', $SITE_EMAIL);
+if (!defined('SITE_FB'))        define('SITE_FB', $SITE_FB);
+if (!defined('SITE_ADDRESS'))   define('SITE_ADDRESS', $SITE_ADDRESS);
+if (!defined('SITE_MAP'))       define('SITE_MAP', $SITE_MAP);
+if (!defined('PROSPECTUS_URL')) define('PROSPECTUS_URL', $PROSPECTUS_URL);
 
 /* ------------------------------------------------------------------
  |  Branding assets
@@ -60,7 +103,9 @@ function asset(string $path): string
 }
 
 /* Site logo - downloaded from sactd.edu.lk and served locally. */
-define('SITE_LOGO', asset('img/logo.png'));
+if (!defined('SITE_LOGO')) {
+    define('SITE_LOGO', asset('img/logo.png'));
+}
 
 /** Format a Y-m-d date to a friendly "01 Dec 2026" string. */
 function nice_date(string $date): string
@@ -135,6 +180,145 @@ function clean(string $value, int $max = 500): string
 {
     $value = trim(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F]/', '', $value));
     return mb_substr($value, 0, $max);
+}
+
+// ------------------------------------------------------------------
+// Database-driven content loaders (replaces hardcoded arrays in data.php)
+// ------------------------------------------------------------------
+
+/**
+ * Fetch all active departments from the database.
+ * @return array
+ */
+function get_departments(): array
+{
+    global $con;
+    $departments = [];
+    if (isset($con) && !$con->connect_error) {
+        $result = $con->query("SELECT * FROM departments WHERE is_active = 1 ORDER BY sort_order ASC, name ASC");
+        if ($result) {
+            while ($row = $result->fetch_assoc()) {
+                $departments[$row['slug']] = $row;
+            }
+        }
+    }
+    return $departments;
+}
+
+/**
+ * Fetch all active stats from the database.
+ * @return array
+ */
+function get_stats(): array
+{
+    global $con;
+    $stats = [];
+    if (isset($con) && !$con->connect_error) {
+        $result = $con->query("SELECT * FROM site_stats WHERE is_active = 1 ORDER BY sort_order ASC");
+        if ($result) {
+            while ($row = $result->fetch_assoc()) {
+                $stats[] = $row;
+            }
+        }
+    }
+    return $stats;
+}
+
+/**
+ * Fetch all active countries from the database.
+ * @return array
+ */
+function get_countries(): array
+{
+    global $con;
+    $countries = [];
+    if (isset($con) && !$con->connect_error) {
+        $result = $con->query("SELECT name FROM site_countries WHERE is_active = 1 ORDER BY sort_order ASC");
+        if ($result) {
+            while ($row = $result->fetch_assoc()) {
+                $countries[] = $row['name'];
+            }
+        }
+    }
+    return $countries;
+}
+
+/**
+ * Fetch all active testimonials from the database.
+ * @return array
+ */
+function get_testimonials(): array
+{
+    global $con;
+    $testimonials = [];
+    if (isset($con) && !$con->connect_error) {
+        $result = $con->query("SELECT * FROM testimonials WHERE is_active = 1 ORDER BY sort_order ASC, id DESC");
+        if ($result) {
+            while ($row = $result->fetch_assoc()) {
+                $testimonials[] = $row;
+            }
+        }
+    }
+    return $testimonials;
+}
+
+/**
+ * Fetch all active hero slides from the database.
+ * @return array
+ */
+function get_hero_slides(): array
+{
+    global $con;
+    $slides = [];
+    if (isset($con) && !$con->connect_error) {
+        $result = $con->query("SELECT * FROM hero_slides WHERE is_active = 1 ORDER BY sort_order ASC");
+        if ($result) {
+            while ($row = $result->fetch_assoc()) {
+                $img = ltrim((string) $row['image'], '/');
+                if (strpos($img, 'assets/') === 0) {
+                    $img = substr($img, 7);
+                }
+                $slides[] = [
+                    'image' => asset($img),
+                    'tag'   => $row['tag'],
+                    'title' => $row['title'],
+                    'text'  => $row['text'],
+                ];
+            }
+        }
+    }
+    return $slides;
+}
+
+/**
+ * Fetch all active downloads from the database.
+ * @return array
+ */
+function get_downloads(): array
+{
+    global $con;
+    $downloads = [];
+    if (isset($con) && !$con->connect_error) {
+        $result = $con->query("SELECT * FROM site_downloads WHERE is_active = 1 ORDER BY sort_order ASC");
+        if ($result) {
+            while ($row = $result->fetch_assoc()) {
+                $downloads[] = [
+                    'title' => $row['title'],
+                    'file'  => $row['file_url'],
+                    'type'  => $row['type'],
+                ];
+            }
+        }
+    }
+    return $downloads;
+}
+
+/**
+ * Get the site logo path.
+ */
+function get_site_logo(): string
+{
+    return SITE_LOGO;
 }
 
 require_once __DIR__ . '/data.php';

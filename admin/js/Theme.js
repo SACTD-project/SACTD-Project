@@ -1,64 +1,65 @@
-/* Tailwind configuration (Play CDN).
-   darkMode: 'class' makes every `dark:` utility react to the .dark class on <html>. */
-tailwind.config = {
-    darkMode: 'class',
-    theme: {
-        extend: {
-            colors: {
-                'primary-accent': '#10b981', /* Emerald Green */
-                'primary-dark': '#059669',
-                'secondary-dark': '#1e293b', /* Slate-800 */
-            },
-            borderRadius: {
-                'xl': '0.75rem',
-            }
-        }
-    }
-}
-
-/* Dark / light theme handling (runs in <head>, before paint, to avoid a flash). */
+/* SACTD Archival Workspace Theme Controller
+   Runs in <head> before paint to prevent theme flash.
+   Persists data-theme="light" | "dark" in localStorage; defaults to prefers-color-scheme. */
 (function () {
     'use strict';
-    var KEY = 'nvti-admin-theme';
+
+    var STORAGE_KEY = 'sactd-admin-theme';
     var root = document.documentElement;
 
-    function preferred() {
+    function getPreferredTheme() {
         try {
-            var saved = localStorage.getItem(KEY);
-            if (saved === 'dark' || saved === 'light') { return saved; }
-        } catch (e) { /* ignore */ }
-        return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+            var saved = localStorage.getItem(STORAGE_KEY);
+            if (saved === 'dark' || saved === 'light') {
+                return saved;
+            }
+        } catch (e) { /* ignore storage errors */ }
+        return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+            ? 'dark'
+            : 'light';
     }
 
-    function apply(mode) {
-        root.classList.toggle('dark', mode === 'dark');
-        root.setAttribute('data-theme', mode);
+    function applyTheme(mode) {
+        var isDark = mode === 'dark';
+        root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        root.classList.toggle('dark', isDark);
+        document.dispatchEvent(new CustomEvent('aw:theme-change', { detail: { theme: isDark ? 'dark' : 'light' } }));
     }
 
-    apply(preferred());
+    applyTheme(getPreferredTheme());
 
-    function init() {
-        function sync() {
-            var dark = root.classList.contains('dark');
-            document.querySelectorAll('[data-admin-theme-toggle]').forEach(function (btn) {
-                btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-                btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    function bindToggles() {
+        var buttons = document.querySelectorAll('[data-admin-theme-toggle]');
+
+        function syncButtons() {
+            var isDark = root.getAttribute('data-theme') === 'dark';
+            buttons.forEach(function (btn) {
+                btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+                btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+                var label = btn.querySelector('[data-theme-label]');
+                if (label) {
+                    label.textContent = isDark ? 'Light' : 'Dark';
+                }
             });
         }
-        document.querySelectorAll('[data-admin-theme-toggle]').forEach(function (btn) {
+
+        buttons.forEach(function (btn) {
             btn.addEventListener('click', function () {
-                var next = root.classList.contains('dark') ? 'light' : 'dark';
-                apply(next);
-                try { localStorage.setItem(KEY, next); } catch (e) { /* ignore */ }
-                sync();
+                var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                applyTheme(next);
+                try {
+                    localStorage.setItem(STORAGE_KEY, next);
+                } catch (e) { /* ignore */ }
+                syncButtons();
             });
         });
-        sync();
+
+        syncButtons();
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
+        document.addEventListener('DOMContentLoaded', bindToggles);
     } else {
-        init();
+        bindToggles();
     }
 })();

@@ -1,377 +1,314 @@
 <?php
-// Start session at the very beginning
-if (session_status() == PHP_SESSION_NONE) {
+if (session_status() === PHP_SESSION_NONE) {
     session_start();
-  
-}
-// Include connection using absolute path relative to this file's directory
-// Do this only if needed directly in header, otherwise connection happens in pages
-// include_once __DIR__ . '/../../include/connection.php'; // Usually not needed here
-
-// --- Get Admin Details from Session ---
-$admin_username = isset($_SESSION['admin_username']) ? $_SESSION['admin_username'] : null;
-$admin_display_name = 'Super Admin'; // Default display name
-$admin_display_type = 'Admin'; // Default display type
-
-// Fetch details ONLY IF username is set (Avoid DB call if not logged in)
-if ($admin_username) {
-    include_once __DIR__ . '/../../include/connection.php'; // Need connection here
-    if (isset($con)) {
-        $query_admin = "SELECT first_name, last_name,profile_photo, type FROM staff WHERE last_name = ?";
-        $stmt_admin = $con->prepare($query_admin);
-        if ($stmt_admin) {
-            $stmt_admin->bind_param("s", $admin_username);
-            $stmt_admin->execute();
-            $result_admin = $stmt_admin->get_result();
-            if ($result_admin->num_rows == 1) {
-                $admin_data = $result_admin->fetch_assoc();
-                $admin_display_name =htmlspecialchars($admin_data['first_name'] . ' ' .$admin_data['last_name']);
-                // Use the 'type' from DB, capitalize first letter for display
-                $admin_display_type = htmlspecialchars(ucfirst($admin_data['type']));
-            }
-            $stmt_admin->close();
-        } else {
-            error_log("Admin header: Failed to prepare admin query: " . $con->error);
-        }
-        // Close connection only if opened here
-        // $con->close(); // Better to close in footer or where appropriate
-    } else {
-        error_log("Admin header: Database connection not established in connection.php.");
-    }
 }
 
-
-// --- ACCESS CHECK ---
-// If NO admin username in session OR type wasn't 'admin' (assuming type check needed)
-// NOTE: This check depends on the exact logic from previous step. If only login is needed, remove type check.
-// Using $admin_type_from_db requires fetching it first, simplified below just checking login
-if (!isset($_SESSION['admin_username'])) { // Simplified: Just check if logged in
+// --- Access Check ---
+if (!isset($_SESSION['admin_username'])) {
     session_destroy();
     header("Location: ../../log/login.php?error=Please_Login");
     exit();
 }
-// Add type check back if strictly needed:
-/*
-if (!isset($_SESSION['admin_username']) || !isset($admin_type_from_db) || $admin_type_from_db !== 'admin') {
-    session_destroy();
-    header("Location: ../../log/login.php?error=Access_Denied_Invalid_Type");
-    exit();
-}
-*/
 
+$admin_username = (string) $_SESSION['admin_username'];
+$admin_display_name = $admin_username;
+$admin_display_type = isset($_SESSION['admin_type']) ? ucfirst((string) $_SESSION['admin_type']) : 'Administrator';
+$admin_photo = $_SESSION['profile_photo'] ?? '';
+
+// Live sidebar counts (safe defaults)
+$nav_counts = [
+    'students'     => 0,
+    'staff'        => 0,
+    'courses'      => 0,
+    'events'       => 0,
+    'testimonials' => 0,
+    'jobs'         => 0,
+    'feedback'     => 0,
+    'users'        => 0,
+];
+
+include_once __DIR__ . '/../../include/connection.php';
+if (isset($con) && !$con->connect_errno) {
+    // Look up full staff name/photo if this admin is in staff table
+    $stmt_admin = $con->prepare("SELECT first_name, last_name, profile_photo, type FROM staff WHERE last_name = ? LIMIT 1");
+    if ($stmt_admin) {
+        $stmt_admin->bind_param("s", $admin_username);
+        $stmt_admin->execute();
+        $res_admin = $stmt_admin->get_result();
+        if ($res_admin && $res_admin->num_rows === 1) {
+            $admin_data = $res_admin->fetch_assoc();
+            $admin_display_name = trim(($admin_data['first_name'] ?? '') . ' ' . ($admin_data['last_name'] ?? '')) ?: $admin_username;
+            if (!empty($admin_data['type'])) {
+                $admin_display_type = ucfirst((string) $admin_data['type']);
+            }
+            if (!empty($admin_data['profile_photo'])) {
+                $admin_photo = $admin_data['profile_photo'];
+            }
+        }
+        $stmt_admin->close();
+    }
+
+    $count_queries = [
+        'students'     => "SELECT COUNT(*) AS c FROM student_enrollments",
+        'staff'        => "SELECT COUNT(*) AS c FROM staff",
+        'courses'      => "SELECT COUNT(*) AS c FROM course",
+        'events'       => "SELECT COUNT(*) AS c FROM events",
+        'testimonials' => "SELECT COUNT(*) AS c FROM testimonials",
+        'jobs'         => "SELECT COUNT(*) AS c FROM job_openings WHERE status = 'open'",
+        'feedback'     => "SELECT COUNT(*) AS c FROM feedback",
+        'users'        => "SELECT COUNT(*) AS c FROM admin",
+    ];
+    foreach ($count_queries as $key => $sql) {
+        $r = @$con->query($sql);
+        if ($r && ($row = $r->fetch_assoc())) {
+            $nav_counts[$key] = (int) $row['c'];
+        }
+    }
+}
+
+$current_page = basename($_SERVER['PHP_SELF'] ?? '');
+
+$page_titles = [
+    'Dashboard.php'              => 'Dashboard',
+    'student_register.php'       => 'Add Student',
+    'manage_students.php'        => 'Manage Students',
+    'view_student_details.php'   => 'Student Details',
+    'staff_register.php'         => 'Add Staff',
+    'manage_staff.php'           => 'Manage Staff',
+    'view_staff_details.php'     => 'Staff Details',
+    'add_course.php'             => 'Add Course',
+    'manage_course.php'          => 'Manage Courses',
+    'manage_modules.php'         => 'Manage Modules',
+    'event_admin.php'            => 'Events Management',
+    'manage images.php'          => 'Manage Images',
+    'manage_success_stories.php' => 'Success Stories',
+    'edit_success_story.php'     => 'Edit Success Story',
+    'season_settings.php'        => 'Season & Popup',
+    'site_settings.php'          => 'Site Settings',
+    'mail_management.php'        => 'Mail Management',
+    'manage_feedback.php'        => 'Manage Feedback',
+    'manage_testimonials.php'    => 'Testimonials',
+    'manage_homepage.php'        => 'Homepage & Blocks',
+    'manage_jobs.php'            => 'Job Openings',
+    'form_submissions.php'       => 'Form Submissions',
+    'manage_users.php'           => 'Users & Roles',
+    'activity_log.php'           => 'Activity Log',
+    'profile_update.php'         => 'Profile Settings',
+    'reset_password.php'         => 'Reset Password',
+];
+$workspace_title = $PAGE_TITLE ?? ($page_titles[$current_page] ?? 'Admin Workspace');
+
+if (!function_exists('aw_nav_active')) {
+    function aw_nav_active(string $target, string $current): string
+    {
+        return strcasecmp($target, $current) === 0 ? ' is-active' : '';
+    }
+}
+
+$admin_initial = strtoupper(substr(trim($admin_display_name) ?: 'A', 0, 1));
 ?>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard | NVTI Baddegama</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="../css/webkit.css">
-    <link rel="icon" href="../../images/favicon.png" type="image/png">
-
+    <title><?= htmlspecialchars($workspace_title, ENT_QUOTES, 'UTF-8') ?> | SACTD Admin</title>
+    <link rel="icon" href="../../assets/img/logo.png" type="image/png">
     <script src="../js/Theme.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            corePlugins: { preflight: false }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="../css/workspace.css">
 </head>
+<body>
+<div class="aw-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="aw-backdrop" class="aw-backdrop" aria-hidden="true"></div>
 
-<body class="bg-gray-100 min-h-screen">
-
-    <input type="checkbox" id="sidebar-toggle" class="hidden">
-
-    <header
-        class="fixed top-0 left-0 right-0 h-16 bg-white shadow-md z-30 flex items-center justify-between px-4 transition-all duration-300"
-        id="page-header">
-        <div class="lg:hidden text-lg font-bold text-gray-800">Admin Panel</div>
-
-        <label for="sidebar-toggle" class="p-2 cursor-pointer text-gray-700 hover:text-green-600 lg:hidden">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
-                </path>
-            </svg>
-        </label>
-
-        <div class="hidden lg:block flex-grow"></div>
-
-        <div class="flex items-center space-x-4 relative"> <button type="button" data-admin-theme-toggle
-                aria-pressed="false" title="Toggle dark mode"
-                class="p-2 text-gray-600 hover:text-green-600 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition duration-150">
-                <!-- Sun icon: visible in dark mode -->
-                <svg class="w-6 h-6 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M12 3v2m0 14v2M5.64 5.64l1.41 1.41m9.9 9.9l1.41 1.41M3 12h2m14 0h2M5.64 18.36l1.41-1.41m9.9-9.9l1.41-1.41M16 12a4 4 0 11-8 0 4 4 0 018 0z">
-                    </path>
-                </svg>
-                <!-- Moon icon: visible in light mode -->
-                <svg class="w-6 h-6 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z">
-                    </path>
-                </svg>
+    <!-- Fixed 246px Dark Carbon Sidebar -->
+    <aside id="aw-sidebar" class="aw-sidebar" aria-label="Workspace navigation">
+        <div class="aw-sidebar-brand">
+            <a href="Dashboard.php" class="aw-brand-link">
+                <img src="../../assets/img/logo.png" alt="SACTD" class="aw-brand-mark">
+                <span class="aw-brand-text">
+                    <span class="aw-brand-title">SACTD Admin</span>
+                    <span class="aw-brand-sub">Archival Workspace</span>
+                </span>
+            </a>
+            <button type="button" id="aw-menu-close" class="aw-sidebar-close" aria-label="Close navigation">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </button>
-
-            <button
-                class="relative p-2 text-gray-600 hover:text-green-600 transition duration-150 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9">
-                    </path>
-                </svg>
-                <span class="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full border border-white"></span>
-            </button>
-
-            <button id="avatarButton" type="button" data-dropdown-toggle="userDropdown"
-                data-dropdown-placement="bottom-start" class="flex items-center space-x-3 cursor-pointer group">
-               <?php if($admin_display_name !== 'Super Admin'){ ?>
-    <img class="h-10 w-10 rounded-full object-cover border-2 border-green-500"
-         src="/../uploads/profile_photos/<?php echo htmlspecialchars($admin_data['profile_photo']); ?>"
-         alt="Admin Profile">
-<?php } else { ?>
-
-    <img class="h-10 w-10 rounded-full object-cover border-2 border-green-500"
-         src="https://placehold.co/100x100/10b981/ffffff?text=<?php echo urlencode(strtoupper(substr($admin_display_name, 0, 1))); ?>"
-         alt="Admin Profile">
-
-<?php } ?>
-                   
-                    <!--src="https://placehold.co/100x100/10b981/ffffff?text=<?php echo strtoupper(substr($admin_display_name, 0, 1)); ?>"-->
-                    
-                <div class="hidden sm:block text-sm text-left">
-                    <p class="font-semibold text-gray-800"><?php echo $admin_display_name; ?></p>
-                    <p class="text-xs text-gray-500"><?php echo $admin_display_type; ?></p>
-                </div>
-                <svg class="w-5 h-5 text-gray-400 group-hover:text-gray-600 transition duration-150" fill="none"
-                    stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                </svg>
-            </button>
-
-            <div id="userDropdown"
-                class="z-50 hidden bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 dark:divide-gray-600">
-                <div class="px-4 py-3 text-sm text-gray-900 dark:text-white">
-                    <div><?php echo $admin_display_name; ?></div>
-                    <div class="font-medium truncate"><?php echo $admin_display_type; ?></div>
-                </div>
-                <ul class="py-2 text-sm text-gray-700 dark:text-gray-200" aria-labelledby="avatarButton">
-                    <li>
-                        <a href="profile_update.php"
-                            class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Profile Update</a>
-                    </li>
-                </ul>
-                <div class="py-1">
-                    <a href="../lib/logout.php"
-                        class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white">Sign
-                        out</a>
-                </div>
-            </div>
         </div>
-    </header>
 
-    <div id="sidebar-wrapper">
-        <nav class="fixed top-0 bottom-0 left-0 w-64 bg-slate-800 text-white z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out shadow-2xl"
-            id="page-sidebar">
-            <div class="h-16 bg-slate-900 flex items-center justify-between px-4">
-                <h1 class="text-xl font-extrabold text-white tracking-wider">Admin Panel</h1>
-                <label for="sidebar-toggle"
-                    class="p-2 cursor-pointer text-white hover:bg-white/10 rounded-full transition duration-150 lg:hidden">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                        xmlns="http://www.w3.org/2000/svg">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
-                        </path>
-                    </svg>
-                </label>
-            </div>
+        <nav class="aw-sidebar-nav">
+            <p class="aw-nav-section">Workspace</p>
+            <a href="Dashboard.php" class="aw-nav-link<?= aw_nav_active('Dashboard.php', $current_page) ?>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                <span class="aw-nav-label">Dashboard</span>
+            </a>
 
-            <div class="px-4 space-y-2 h-full overflow-y-auto pt-4 pb-16">
-                <div class="space-y-1">
-                    <a href="Dashboard.php"
-                        class="flex items-center p-3 text-sm font-semibold rounded-lg text-gray-300 hover:bg-slate-700 hover:text-white transition duration-150">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6">
-                            </path>
-                        </svg>
-                        Dashboard
-                    </a>
+            <p class="aw-nav-section">Students</p>
+            <a href="student_register.php" class="aw-nav-link<?= aw_nav_active('student_register.php', $current_page) ?>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                <span class="aw-nav-label">Add Student</span>
+            </a>
+            <a href="manage_students.php" class="aw-nav-link<?= aw_nav_active('manage_students.php', $current_page) ?>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span class="aw-nav-label">Manage Students</span>
+                <span class="aw-nav-count"><?= $nav_counts['students'] ?></span>
+            </a>
 
-                    <p class="text-xs font-semibold text-gray-400 pt-3 pb-1 uppercase tracking-wider">Students</p>
-                    <a href="student_register.php"
-                        class="flex items-center p-3 text-sm font-medium rounded-lg text-gray-300 hover:bg-slate-700 hover:text-white transition duration-150">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM12 18H8a2 2 0 00-2 2v1">
-                            </path>
-                        </svg>
-                        Add Student
-                    </a>
-                    <a href="manage_students.php"
-                        class="flex items-center p-3 text-sm font-medium rounded-lg text-gray-300 hover:bg-slate-700 hover:text-white transition duration-150">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M17 20h5m-5 0a2 2 0 100-4m0 4a2 2 0 110-4m-9-2h.01M7 12h.01M7 16h.01M4 20h4l-2 2h-2zm-3-4a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 01-2 2H3a2 2 0 01-2-2v-2z">
-                            </path>
-                        </svg>
-                        Manage Students
-                    </a>
+            <p class="aw-nav-section">Staff</p>
+            <a href="staff_register.php" class="aw-nav-link<?= aw_nav_active('staff_register.php', $current_page) ?>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <span class="aw-nav-label">Add Staff</span>
+            </a>
+            <a href="manage_staff.php" class="aw-nav-link<?= aw_nav_active('manage_staff.php', $current_page) ?>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="1"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                <span class="aw-nav-label">Manage Staff</span>
+                <span class="aw-nav-count"><?= $nav_counts['staff'] ?></span>
+            </a>
 
-                    <p class="text-xs font-semibold text-gray-400 pt-3 pb-1 uppercase tracking-wider">Staff</p>
-                    <a href="staff_register.php"
-                        class="flex items-center p-3 text-sm font-medium rounded-lg text-gray-300 hover:bg-slate-700 hover:text-white transition duration-150">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm-6-4a6 6 0 00-4 0v1h8v-1m-4 0v-2">
-                            </path>
-                        </svg>
-                        Add New Staff
-                    </a>
-                    <a href="manage_staff.php"
-                        class="flex items-center p-3 text-sm font-medium rounded-lg text-gray-300 hover:bg-slate-700 hover:text-white transition duration-150">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M17 20h5m-5 0a2 2 0 100-4m0 4a2 2 0 110-4m-9-2h.01M7 12h.01M7 16h.01M4 20h4l-2 2h-2zm-3-4a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 01-2 2H3a2 2 0 01-2-2v-2z">
-                            </path>
-                        </svg>
-                        Manage Staff
-                    </a>
+            <p class="aw-nav-section">Programmes</p>
+            <a href="add_course.php" class="aw-nav-link<?= aw_nav_active('add_course.php', $current_page) ?>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                <span class="aw-nav-label">Add Course</span>
+            </a>
+            <a href="manage_course.php" class="aw-nav-link<?= aw_nav_active('manage_course.php', $current_page) ?>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <span class="aw-nav-label">Manage Courses</span>
+                <span class="aw-nav-count"><?= $nav_counts['courses'] ?></span>
+            </a>
+            <a href="manage_modules.php" class="aw-nav-link<?= aw_nav_active('manage_modules.php', $current_page) ?>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                <span class="aw-nav-label">Manage Modules</span>
+            </a>
 
-                    <p class="text-xs font-semibold text-gray-400 pt-3 pb-1 uppercase tracking-wider">Courses</p>
-                    <a href="add_course.php"
-                        class="flex items-center p-3 text-sm font-medium rounded-lg text-gray-300 hover:bg-slate-700 hover:text-white transition duration-150">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        Add Course
-                    </a>
-                    <a href="manage_course.php"
-                        class="flex items-center p-3 text-sm font-medium rounded-lg text-gray-300 hover:bg-slate-700 hover:text-white transition duration-150">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M12 6.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 12.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 18.75a.75.75 0 110-1.5.75.75 0 010 1.5zM15.75 6.75a.75.75 0 110-1.5.75.75 0 010 1.5zM15.75 12.75a.75.75 0 110-1.5.75.75 0 010 1.5zM15.75 18.75a.75.75 0 110-1.5.75.75 0 010 1.5zM9.75 6.75a.75.75 0 110-1.5.75.75 0 010 1.5zM9.75 12.75a.75.75 0 110-1.5.75.75 0 010 1.5zM9.75 18.75a.75.75 0 110-1.5.75.75 0 010 1.5zM21 21L3 21a2 2 0 01-2-2V5a2 2 0 012-2h18a2 2 0 012 2v14a2 2 0 01-2 2z">
-                            </path>
-                        </svg>
-                        Manage Courses
-                    </a>
-                    <a href="manage_modules.php"
-                        class="flex items-center p-3 text-sm font-medium rounded-lg text-gray-300 hover:bg-slate-700 hover:text-white transition duration-150">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
-                        </svg>
-                        Manage Modules
-                    </a>
-<!--new Adding -->
-<p class="text-xs font-semibold text-gray-400 pt-3 pb-1 uppercase tracking-wider">
-    Events Management
-</p>
+            <p class="aw-nav-section">Content &amp; Events</p>
+            <a href="manage_homepage.php" class="aw-nav-link<?= aw_nav_active('manage_homepage.php', $current_page) ?>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                <span class="aw-nav-label">Homepage &amp; Blocks</span>
+            </a>
+            <a href="event_admin.php" class="aw-nav-link<?= aw_nav_active('event_admin.php', $current_page) ?>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="1"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span class="aw-nav-label">Projects &amp; Events</span>
+                <span class="aw-nav-count"><?= $nav_counts['events'] ?></span>
+            </a>
+            <a href="manage_testimonials.php" class="aw-nav-link<?= aw_nav_active('manage_testimonials.php', $current_page) ?>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+                <span class="aw-nav-label">Testimonials</span>
+                <span class="aw-nav-count"><?= $nav_counts['testimonials'] ?></span>
+            </a>
+            <a href="manage images.php" class="aw-nav-link<?= aw_nav_active('manage images.php', $current_page) ?>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span class="aw-nav-label">Media Gallery</span>
+            </a>
+            <a href="manage_success_stories.php" class="aw-nav-link<?= aw_nav_active('manage_success_stories.php', $current_page) ?>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span class="aw-nav-label">Success Stories</span>
+            </a>
 
-<a href="event_admin.php"
-    class="flex items-center p-3 text-sm font-semibold rounded-lg text-gray-300 hover:bg-slate-700 hover:text-white transition duration-150">
+            <p class="aw-nav-section">Careers &amp; Inbox</p>
+            <a href="manage_jobs.php" class="aw-nav-link<?= aw_nav_active('manage_jobs.php', $current_page) ?>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="1"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+                <span class="aw-nav-label">Job Openings</span>
+                <span class="aw-nav-count"><?= $nav_counts['jobs'] ?></span>
+            </a>
+            <a href="form_submissions.php" class="aw-nav-link<?= aw_nav_active('form_submissions.php', $current_page) ?>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+                <span class="aw-nav-label">Form Submissions</span>
+            </a>
+            <a href="manage_feedback.php" class="aw-nav-link<?= aw_nav_active('manage_feedback.php', $current_page) ?>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span class="aw-nav-label">Feedback</span>
+                <span class="aw-nav-count"><?= $nav_counts['feedback'] ?></span>
+            </a>
 
-    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor"
-        viewBox="0 0 24 24">
-
-        <path stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M9 3h6a2 2 0 012 2v2h1a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V9a2 2 0 012-2h1V5a2 2 0 012-2z">
-        </path>
-
-    </svg>
-
-    Events Management
-
-</a>
-
-
-
-<!--new adding end-->
-                    <p class="text-xs font-semibold text-gray-400 pt-3 pb-1 uppercase tracking-wider">Content & Media
-                    </p>
-                    <a href="manage images.php"
-                        class="flex items-center p-3 text-sm font-medium rounded-lg text-gray-300 hover:bg-slate-700 hover:text-white transition duration-150">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-2-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z">
-                            </path>
-                        </svg>
-                        Manage Images
-                    </a>
-
-
-                    <a href="manage_success_stories.php"
-                        class="flex items-center p-3 text-sm font-medium rounded-lg text-gray-300 hover:bg-slate-700 hover:text-white transition duration-150">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10">
-                            </path>
-                        </svg>
-                        Manage Success Stories
-                    </a>
-
-                    <a href="season_settings.php"
-                        class="flex items-center p-3 text-sm font-medium rounded-lg text-gray-300 hover:bg-slate-700 hover:text-white transition duration-150">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v2m0 14v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M3 12h2m14 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" />
-                        </svg>
-                        Season & Popup
-                    </a>
-
-                    <a href="mail_management.php"
-                        class="flex items-center p-3 text-sm font-medium rounded-lg text-gray-300 hover:bg-slate-700 hover:text-white transition duration-150">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
-                            </path>
-                        </svg>
-                        Mail Management
-                    </a>
-                    <p class="text-xs font-semibold text-gray-400 pt-3 pb-1 uppercase tracking-wider">Feedbacks</p>
-                    <a href="manage_feedback.php"
-                        class="flex items-center p-3 text-sm font-medium rounded-lg text-gray-300 hover:bg-slate-700 hover:text-white transition duration-150">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z">
-                            </path>
-                        </svg>
-                        Manage Feedbacks
-                    </a>
-
-                    <a href="../lib/logout.php"
-                        class="flex items-center p-3 text-sm font-medium rounded-lg text-red-400 hover:bg-slate-700 hover:text-red-300 transition duration-150 mt-8 !pt-6">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
-                            </path>
-                        </svg>
-                        Logout
-                    </a>
-
-                </div>
-            </div>
+            <p class="aw-nav-section">System &amp; Settings</p>
+            <a href="site_settings.php" class="aw-nav-link<?= aw_nav_active('site_settings.php', $current_page) ?>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span class="aw-nav-label">Site Settings</span>
+            </a>
+            <a href="season_settings.php" class="aw-nav-link<?= aw_nav_active('season_settings.php', $current_page) ?>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+                <span class="aw-nav-label">Season &amp; Popup</span>
+            </a>
+            <a href="mail_management.php" class="aw-nav-link<?= aw_nav_active('mail_management.php', $current_page) ?>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <span class="aw-nav-label">Mail Settings</span>
+            </a>
+            <a href="manage_users.php" class="aw-nav-link<?= aw_nav_active('manage_users.php', $current_page) ?>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span class="aw-nav-label">Users &amp; Roles</span>
+                <span class="aw-nav-count"><?= $nav_counts['users'] ?></span>
+            </a>
+            <a href="activity_log.php" class="aw-nav-link<?= aw_nav_active('activity_log.php', $current_page) ?>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                <span class="aw-nav-label">Activity Log</span>
+            </a>
+            <a href="profile_update.php" class="aw-nav-link<?= aw_nav_active('profile_update.php', $current_page) ?>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c2.7 0 4.5-2 4.5-4.5S14.7 3 12 3 7.5 5 7.5 7.5 9.3 12 12 12z"/><path d="M4 21v-1c0-3.3 3.6-6 8-6s8 2.7 8 6v1"/></svg>
+                <span class="aw-nav-label">Profile</span>
+            </a>
         </nav>
 
-        <label for="sidebar-toggle" class="fixed inset-0 bg-black opacity-50 z-30 hidden lg:hidden"
-            id="sidebar-backdrop"></label>
-    </div>
+        <div class="aw-sidebar-footer">
+            <div class="aw-user-block">
+                <div class="aw-user-avatar">
+                    <?php if (!empty($admin_photo)): ?>
+                        <img src="../../uploads/profile_photos/<?= htmlspecialchars($admin_photo, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($admin_display_name, ENT_QUOTES, 'UTF-8') ?>">
+                    <?php else: ?>
+                        <?= htmlspecialchars($admin_initial, ENT_QUOTES, 'UTF-8') ?>
+                    <?php endif; ?>
+                </div>
+                <div class="aw-user-meta">
+                    <div class="aw-user-name"><?= htmlspecialchars($admin_display_name, ENT_QUOTES, 'UTF-8') ?></div>
+                    <div class="aw-user-role"><?= htmlspecialchars($admin_display_type, ENT_QUOTES, 'UTF-8') ?></div>
+                </div>
+            </div>
+            <div class="aw-sidebar-footer-links">
+                <a href="../../index.php" target="_blank" rel="noopener" class="aw-sidebar-foot-btn">View Site</a>
+                <a href="../lib/logout.php" class="aw-sidebar-foot-btn is-danger">Sign Out</a>
+            </div>
+        </div>
+    </aside>
 
-    <main class="pt-20 p-6 lg:ml-64 transition-all duration-300" id="main-content">
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.js"></script>
+    <!-- Fluid Main Workspace Column -->
+    <div class="aw-main-col">
+        <!-- Slim 1px Bottom-Bordered Topbar -->
+        <header class="aw-topbar">
+            <div class="aw-topbar-left">
+                <button type="button" id="aw-menu-open" class="aw-menu-btn" aria-controls="aw-sidebar" aria-expanded="false" aria-label="Open navigation">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+                </button>
+                <span class="aw-topbar-crumb">SACTD /</span>
+                <h1 class="aw-topbar-title"><?= htmlspecialchars($workspace_title, ENT_QUOTES, 'UTF-8') ?></h1>
+            </div>
+
+            <div class="aw-topbar-actions">
+                <button type="button" class="aw-btn aw-btn-sm" data-admin-theme-toggle aria-pressed="false" aria-label="Toggle color theme">
+                    <svg class="aw-theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+                    </svg>
+                    <svg class="aw-theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+                    </svg>
+                    <span class="aw-hide-mobile" data-theme-label>Dark</span>
+                </button>
+                <a href="../../index.php" target="_blank" rel="noopener" class="aw-btn aw-btn-sm aw-hide-mobile">
+                    View Site
+                </a>
+                <a href="../lib/logout.php" class="aw-btn aw-btn-sm aw-btn-danger">
+                    Sign Out
+                </a>
+            </div>
+        </header>
+
+        <!-- Main Page Content -->
+        <main class="aw-content" id="main-content">
