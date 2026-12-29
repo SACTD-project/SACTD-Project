@@ -1,4 +1,5 @@
 <?php
+session_start();
 define('SACTD_BASE', '../');
 require_once __DIR__ . '/../includes/config.php';
 
@@ -7,6 +8,10 @@ $error = '';
 $prefill = isset($_GET['course']) ? trim((string) $_GET['course']) : '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!csrf_verify($_POST['csrf_token'] ?? null)) {
+        http_response_code(403);
+        exit('Invalid CSRF token.');
+    }
     $name    = clean($_POST['name'] ?? '', 120);
     $email   = clean($_POST['email'] ?? '', 160);
     $phone   = clean($_POST['phone'] ?? '', 40);
@@ -50,6 +55,7 @@ include __DIR__ . '/../includes/header.php';
                 <div class="form-card">
                     <h2 style="margin-top:0;">Application form</h2>
                     <form method="post" class="form-grid">
+                        <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                         <div class="field">
                             <label for="name">Full name</label>
                             <input id="name" name="name" maxlength="120" required>

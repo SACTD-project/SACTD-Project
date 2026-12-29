@@ -37,6 +37,7 @@ if ($courses_result && $courses_result->num_rows > 0) {
         
         
         <form id="registrationForm" class="space-y-8" action="../lib/registerbacend.php" method="POST">
+            <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
             <fieldset class="border-t border-gray-200 pt-6">
                 <legend class="text-lg font-semibold text-gray-700 mb-4">1. Personal Details</legend>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">

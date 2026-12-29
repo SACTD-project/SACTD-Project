@@ -66,7 +66,7 @@ $christmas_nav_active = $site_seasonal_settings['active_season'] === 'christmas'
 
     <link rel="icon" href="../images/favicon.png" type="image/png">
 
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.css" rel="stylesheet" />
@@ -100,7 +100,7 @@ $christmas_nav_active = $site_seasonal_settings['active_season'] === 'christmas'
     <script>try{var t=localStorage.getItem("sactd-theme");if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}document.documentElement.dataset.theme=t;}catch(e){}</script>
     <link rel="stylesheet" href="../css/theme.css">
     <?php if (($site_seasonal_settings['active_season'] !== 'off' && (int)$site_seasonal_settings['animation_enabled'] === 1) || (int)$site_seasonal_settings['popup_enabled'] === 1): ?>
-        <link rel="stylesheet" href="/css/seasonal-effects.css?v=<?php echo (int) @filemtime(__DIR__ . '/../css/seasonal-effects.css'); ?>">
+        <link rel="stylesheet" href="../css/seasonal-effects.css?v=<?php echo (int) @filemtime(__DIR__ . '/../css/seasonal-effects.css'); ?>">
     <?php endif; ?>
     <script src="../js/theme.js" defer></script>
 

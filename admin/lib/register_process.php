@@ -8,6 +8,12 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit();
 }
 
+if (!csrf_verify($_POST['csrf_token'] ?? null)) {
+    $_SESSION['error'] = "Invalid CSRF token";
+    header("Location: ../pages/staff_register.php");
+    exit();
+}
+
 // Get form data
 $first_name = trim($_POST['first_name']);
 $last_name = trim($_POST['last_name']);
@@ -17,7 +23,7 @@ $gender = trim($_POST['gender']);
 $contact_no = trim($_POST['contact_no']);
 $email = trim($_POST['email']);
 $position = trim($_POST['position']);
-$password = !empty(trim($_POST['password'])) ? trim($_POST['password']) : 'NVTI@staff123';
+$password = !empty(trim($_POST['password'])) ? trim($_POST['password']) : bin2hex(random_bytes(16));
 
 // Validate required fields
 if (empty($first_name) || empty($last_name) || empty($nic) || empty($service_id) || 

@@ -36,6 +36,7 @@ if ($courses_result && $courses_result->num_rows > 0) {
     ?>
 
     <form action="../lib/register_process.php" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
         <div class="form-group">
             <label for="profile_photo">Profile Photo (Optional, Max 1MB)</label>
             <input type="file" id="profile_photo" name="profile_photo" accept="image/jpeg, image/png, image/webp" class="file-input">

@@ -1,12 +1,11 @@
 <?php
+session_start();
+if (!isset($_SESSION['admin_username'])) {
+    http_response_code(403);
+    exit('Access denied.');
+}
 // Include your database connection file
 include('../../include/connection.php');
-session_start();
-
-// if(!isset($_SESSION['username']) || $_SESSION['role'] != 'admin') {
-//     header("Location: ../login.php");
-//     exit();
-// }
 
 $upload_dir = '../../uploads/course_images/'; 
 if (!is_dir($upload_dir)) {
@@ -15,7 +14,10 @@ if (!is_dir($upload_dir)) {
 
 // Check if the request is a POST request
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    
+    if (!csrf_verify($_POST['csrf_token'] ?? null)) {
+        header("Location: ../pages/manage_course.php?status=error");
+        exit();
+    }
     // 1. Retrieve all data from the form
     $course_id = $_POST['course_id']; // The course table's primary key
     $course_name = $_POST['course_name'];

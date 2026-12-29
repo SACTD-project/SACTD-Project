@@ -1,4 +1,9 @@
 <?php
+session_start();
+if (!isset($_SESSION['admin_username'])) {
+    http_response_code(403);
+    exit('Access denied.');
+}
 // Include your database connection file
 include('../../include/connection.php');
 

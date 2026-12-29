@@ -46,6 +46,7 @@ if (isset($con)) {
             <h2 class="text-3xl font-bold text-center text-primary mb-8">Submit Your Story</h2>
             
             <form action="../lib/submit_story_handler.php" method="POST" enctype="multipart/form-data" class="space-y-6">
+                <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>

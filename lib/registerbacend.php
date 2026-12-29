@@ -21,6 +21,10 @@ if (!$con) {
 }
 
 if (isset($_POST['submit'])) {
+    if (!csrf_verify($_POST['csrf_token'] ?? null)) {
+        header("location:../pages/register.php?error=Invalid_CSRF_Token");
+        exit();
+    }
 
     // --- 1. දත්ත ලබා ගැනීම ---
 

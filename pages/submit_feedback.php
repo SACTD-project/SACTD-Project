@@ -2,10 +2,15 @@
 /**
  * Handles the feedback dialog submission and redirects back to the referring page.
  */
+session_start();
 define('SACTD_BASE', '../');
 require_once __DIR__ . '/../includes/config.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!csrf_verify($_POST['csrf_token'] ?? null)) {
+        http_response_code(403);
+        exit('Invalid CSRF token.');
+    }
     $name     = clean($_POST['name'] ?? '', 120);
     $role     = clean($_POST['role'] ?? '', 120);
     $rating   = (int) ($_POST['rating'] ?? 0);

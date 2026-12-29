@@ -47,6 +47,7 @@ if (isset($_SESSION['error'])) {
     <h3 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Enter Course Details</h3>
 
     <form action="../lib/course_handler.php" method="POST" class="mt-6" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
             <div>

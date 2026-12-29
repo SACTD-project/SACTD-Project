@@ -28,6 +28,7 @@ $nav_counts = [
 ];
 
 include_once __DIR__ . '/../../include/connection.php';
+include_once __DIR__ . '/../../includes/config.php';
 if (isset($con) && !$con->connect_errno) {
     // Look up full staff name/photo if this admin is in staff table
     $stmt_admin = $con->prepare("SELECT first_name, last_name, profile_photo, type FROM staff WHERE last_name = ? LIMIT 1");
@@ -57,6 +58,9 @@ if (isset($con) && !$con->connect_errno) {
         'jobs'         => "SELECT COUNT(*) AS c FROM job_openings WHERE status = 'open'",
         'feedback'     => "SELECT COUNT(*) AS c FROM feedback",
         'users'        => "SELECT COUNT(*) AS c FROM admin",
+        'projects'     => "SELECT COUNT(*) AS c FROM projects",
+        'downloads'    => "SELECT COUNT(*) AS c FROM downloads",
+        'inquiries'    => "SELECT COUNT(*) AS c FROM contact_inquiries",
     ];
     foreach ($count_queries as $key => $sql) {
         $r = @$con->query($sql);
@@ -88,6 +92,9 @@ $page_titles = [
     'mail_management.php'        => 'Mail Management',
     'manage_feedback.php'        => 'Manage Feedback',
     'manage_testimonials.php'    => 'Testimonials',
+    'manage_projects.php'        => 'Manage Projects',
+    'manage_downloads.php'       => 'Manage Downloads',
+    'manage_inquiries.php'       => 'Contact Inquiries',
     'manage_homepage.php'        => 'Homepage & Blocks',
     'manage_jobs.php'            => 'Job Openings',
     'form_submissions.php'       => 'Form Submissions',
@@ -205,6 +212,16 @@ $admin_initial = strtoupper(substr(trim($admin_display_name) ?: 'A', 0, 1));
                 <span class="aw-nav-label">Testimonials</span>
                 <span class="aw-nav-count"><?= $nav_counts['testimonials'] ?></span>
             </a>
+            <a href="manage_projects.php" class="aw-nav-link<?= aw_nav_active('manage_projects.php', $current_page) ?>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="16" y1="6" x2="8" y2="6"/><line x1="16" y1="12" x2="8" y2="12"/><line x1="16" y1="18" x2="8" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                <span class="aw-nav-label">Projects</span>
+                <span class="aw-nav-count"><?= $nav_counts['projects'] ?? 0 ?></span>
+            </a>
+            <a href="manage_downloads.php" class="aw-nav-link<?= aw_nav_active('manage_downloads.php', $current_page) ?>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span class="aw-nav-label">Downloads</span>
+                <span class="aw-nav-count"><?= $nav_counts['downloads'] ?? 0 ?></span>
+            </a>
             <a href="manage images.php" class="aw-nav-link<?= aw_nav_active('manage images.php', $current_page) ?>">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
                 <span class="aw-nav-label">Media Gallery</span>
@@ -228,6 +245,11 @@ $admin_initial = strtoupper(substr(trim($admin_display_name) ?: 'A', 0, 1));
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                 <span class="aw-nav-label">Feedback</span>
                 <span class="aw-nav-count"><?= $nav_counts['feedback'] ?></span>
+            </a>
+            <a href="manage_inquiries.php" class="aw-nav-link<?= aw_nav_active('manage_inquiries.php', $current_page) ?>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12c0-4.971-3.699-9-9-9s-9 4.029-9 9c0 3.248 1.787 6.068 4.461 7.696a9.013 9.013 0 0 1-12.424 0A8.97 8.97 0 0 1 3 12c0-4.971 3.699-9 9-9s9 4.029 9 9"/></svg>
+                <span class="aw-nav-label">Contact Inquiries</span>
+                <span class="aw-nav-count"><?= $nav_counts['inquiries'] ?? 0 ?></span>
             </a>
 
             <p class="aw-nav-section">System &amp; Settings</p>

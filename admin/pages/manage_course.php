@@ -215,6 +215,7 @@ $instructors_json = json_encode($instructors_list);
                 <button id="closeModal" class="text-gray-400 hover:text-gray-600">&times;</button>
             </div>
             <form action="../lib/update_course.php" method="POST" class="p-6 space-y-4" enctype="multipart/form-data">
+                <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                 <input type="hidden" id="edit_course_id" name="course_id">
                 <input type="hidden" id="edit_old_course_no" name="old_course_no">
                 <input type="hidden" id="edit_old_staff_id" name="old_staff_id">
@@ -397,7 +398,11 @@ $instructors_json = json_encode($instructors_list);
                     currentImageInput.value = currentImage;
             
                     if (currentImage) {
-                        imagePreview.src = `../../uploads/course_images/${currentImage}`; 
+                        // Resolve image path: assets/img/... or uploads/course_images/...
+                        const imgPath = currentImage.startsWith('img/') || currentImage.startsWith('assets/')
+                            ? '../' + currentImage.replace(/^img\//, 'assets/img/')
+                            : '../../uploads/course_images/' + currentImage;
+                        imagePreview.src = imgPath;
                         imagePreview.alt = button.dataset.name;
                     } else {
                         imagePreview.src = 'https://via.placeholder.com/128x128.png?text=No+Image'; 

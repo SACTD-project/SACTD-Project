@@ -213,9 +213,9 @@ if (isset($_POST['submit'])) {
         // --- 6. SEND EMAIL NOTIFICATION (with PDF) ---
         $mail = new PHPMailer(true);
 
-        // === මෙතන අගයන් 3 වෙනස් කරන්න ===
-        $sender_gmail_address = "infor@nvtibaddegama.site"; // <-- 2. මෙතනට App Password එක හැදූ Gmail address එක දාන්න
-        $sender_app_password = "3CY+C9*etd9Qz9"; // <-- 3. මෙතනට අකුරු 16ක App Password එක දාන්න (හිස්තැන් නැතුව)
+        // === SMTP credentials loaded from environment (.env) ===
+        $sender_gmail_address = getenv('MAIL_FROM_ADDRESS') ?: '';
+        $sender_app_password = getenv('MAIL_APP_PASSWORD') ?: '';
         // ==================================
 
         try {

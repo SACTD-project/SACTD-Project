@@ -1,5 +1,9 @@
 <?php
 session_start();
+if (!isset($_SESSION['admin_username'])) {
+    http_response_code(403);
+    exit('Access denied.');
+}
 include '../../include/connection.php'; // $con යනු mysqli object එකකි
 
 if (!$con) {
@@ -7,8 +11,12 @@ if (!$con) {
     die("Database connection failed.");
 }
 
-// Check if the form was submitted
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    if (!csrf_verify($_POST['csrf_token'] ?? null)) {
+        $_SESSION['error'] = "Invalid CSRF token";
+        header("Location: ../pages/add_course.php?error=csrf_invalid");
+        exit();
+    }
 
     // --- 1. Retrieve Text Data ---
     $course_no = trim($_POST['course_no']);

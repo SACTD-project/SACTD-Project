@@ -181,7 +181,7 @@ $seasonal_popup_icon = ['christmas' => '🎄', 'new_year' => '🎆', 'avurudu' =
 if (!empty($site_seasonal_settings['popup_image'])) {
     $seasonal_popup_image_name = basename(str_replace('\\', '/', (string)$site_seasonal_settings['popup_image']));
     if ($seasonal_popup_image_name !== '') {
-        $seasonal_popup_image = '/admin/uploads/seasonal/' . rawurlencode($seasonal_popup_image_name);
+        $seasonal_popup_image = '../../admin/uploads/seasonal/' . rawurlencode($seasonal_popup_image_name);
     }
 }
 $seasonal_popup_url = trim((string)$site_seasonal_settings['popup_button_url']);
@@ -218,7 +218,7 @@ if (str_starts_with($seasonal_popup_url, '//') || ($seasonal_popup_scheme && !in
 <!-- Flowbite JavaScript -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.js"></script>
 <?php if ($seasonal_effect_active || $seasonal_popup_active): ?>
-    <script src="/js/seasonal-effects.js?v=<?php echo (int) @filemtime(__DIR__ . '/../js/seasonal-effects.js'); ?>" defer></script>
+    <script src="../js/seasonal-effects.js?v=<?php echo (int) @filemtime(__DIR__ . '/../js/seasonal-effects.js'); ?>" defer></script>
 <?php endif; ?>
 
 <script>

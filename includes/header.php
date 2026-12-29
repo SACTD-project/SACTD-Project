@@ -31,7 +31,7 @@ if (!function_exists('nav_active')) {
     <meta name="referrer" content="no-referrer">
     <title><?= e($PAGE_TITLE) ?> | <?= e(SITE_SHORT) ?></title>
     <meta name="description" content="<?= e($PAGE_DESC) ?>">
-    <link rel="icon" href="<?= e(SITE_LOGO) ?>" type="image/png">
+    <link rel="icon" href="<?= e(SITE_FAVICON ?: SITE_LOGO) ?>" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">

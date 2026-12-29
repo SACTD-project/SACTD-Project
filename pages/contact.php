@@ -1,4 +1,5 @@
 <?php
+session_start();
 define('SACTD_BASE', '../');
 require_once __DIR__ . '/../includes/config.php';
 
@@ -6,6 +7,10 @@ $sent  = false;
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!csrf_verify($_POST['csrf_token'] ?? null)) {
+        http_response_code(403);
+        exit('Invalid CSRF token.');
+    }
     $name    = clean($_POST['name'] ?? '', 120);
     $email   = clean($_POST['email'] ?? '', 160);
     $phone   = clean($_POST['phone'] ?? '', 40);
@@ -15,6 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($name === '' || $message === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = 'Please provide your name, a valid email address and a message.';
     } else {
+        save_contact_inquiry(compact('name', 'email', 'phone', 'subject', 'message'));
         save_submission('contact', compact('name', 'email', 'phone', 'subject', 'message'));
         $sent = true;
     }
@@ -45,6 +51,7 @@ include __DIR__ . '/../includes/header.php';
                 <div class="form-card">
                     <h2 style="margin-top:0;">Send us a message</h2>
                     <form method="post" class="form-grid">
+                        <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                         <div class="field">
                             <label for="name">Full name</label>
                             <input id="name" name="name" maxlength="120" required>

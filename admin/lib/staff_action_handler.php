@@ -1,5 +1,9 @@
 <?php
 session_start();
+if (!isset($_SESSION['admin_username'])) {
+    http_response_code(403);
+    exit('Access denied.');
+}
 include_once('../../include/connection.php'); // Go back two folders
 
 // Default redirect location

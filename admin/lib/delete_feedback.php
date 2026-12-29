@@ -1,4 +1,12 @@
 <?php
+session_start();
+if (!isset($_SESSION['admin_username'])) {
+    http_response_code(403);
+    header('Content-Type: application/json');
+    echo json_encode(['success' => false, 'message' => 'Access denied.']);
+    exit();
+}
+
 // Set header to return JSON
 header('Content-Type: application/json');
 

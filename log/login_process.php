@@ -30,6 +30,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             if (!empty($staff['password']) && password_verify($password, $staff['password'])) {
                 $profilePhoto = $staff['profile_photo'] ?? ($staff['profile_image'] ?? null);
 
+                // Regenerate session ID to prevent session fixation
+                session_regenerate_id(true);
+
                 // Check if this staff member is ALSO an 'admin' type
                 if (isset($staff['type']) && $staff['type'] === 'admin') {
                     // --- LOGIN AS ADMIN (from staff table) ---
@@ -80,6 +83,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             // Check Password
             if (!empty($admin['password']) && password_verify($password, $admin['password'])) {
+                // Regenerate session ID to prevent session fixation
+                session_regenerate_id(true);
+
                 // --- LOGIN AS ADMIN (from admin table) ---
                 $_SESSION['admin_username'] = $admin['username'];
                 $_SESSION['admin_type'] = $admin['type']; // Get type from admin table

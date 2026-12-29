@@ -14,7 +14,12 @@ $message = "";
 $message_type = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    
+    if (!csrf_verify($_POST['csrf_token'] ?? null)) {
+        $_SESSION['message'] = "Invalid CSRF token.";
+        $_SESSION['message_type'] = "error";
+        header("Location: ../pages/submit_story.php");
+        exit();
+    }
     // 1. Form දත්ත ලබා ගැනීම
     $name = mysqli_real_escape_string($con, $_POST['name']);
     $position = mysqli_real_escape_string($con, $_POST['position']);

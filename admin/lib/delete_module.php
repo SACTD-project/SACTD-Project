@@ -1,12 +1,10 @@
 <?php
-include('../../include/connection.php');
 session_start();
-
-// Optional: Add admin role check if needed
-// if(!isset($_SESSION['username']) || $_SESSION['role'] != 'admin') {
-//     header("Location: ../login.php");
-//     exit();
-// }
+if (!isset($_SESSION['admin_username'])) {
+    http_response_code(403);
+    exit('Access denied.');
+}
+include('../../include/connection.php');
 
 $redirect_course_id = ''; // Default redirect if things go wrong
 $module_id = 0;

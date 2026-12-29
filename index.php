@@ -187,6 +187,40 @@ include __DIR__ . '/includes/header.php';
     </div>
 </section>
 
+<!-- ===================== Projects ===================== -->
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Featured Initiatives</span>
+                <h2>Recent Projects &amp; Partnerships</h2>
+                <p>Collaborations and programmes from across the SACTD network.</p>
+            </div>
+        </div>
+        <div class="project-grid">
+            <?php $PROJECTS = get_projects(); ?>
+            <?php foreach ($PROJECTS as $p): ?>
+            <article class="project-card">
+                <div class="project-thumb">
+                    <img src="<?= e($p['image']) ?>" alt="<?= e($p['title']) ?>" loading="lazy">
+                </div>
+                <div class="project-body">
+                    <span class="project-cats"><?= e($p['categories'] ?? '') ?></span>
+                    <h3><?= e($p['title']) ?></h3>
+                    <p><?= e(excerpt($p['excerpt'] ?? '', 100)) ?></p>
+                    <?php if (!empty($p['link'])): ?>
+                    <a class="link" href="<?= e($p['link']) ?>" target="_blank" rel="noopener">Read more &rarr;</a>
+                    <?php endif; ?>
+                </div>
+            </article>
+            <?php endforeach; ?>
+            <?php if (empty($PROJECTS)): ?>
+            <p style="text-align:center;color:var(--muted);">No projects available.</p>
+            <?php endif; ?>
+        </div>
+    </div>
+</section>
+
 <!-- ===================== Testimonials ===================== -->
 <section class="section" id="feedback">
     <div class="container">

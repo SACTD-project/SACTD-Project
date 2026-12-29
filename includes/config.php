@@ -25,23 +25,38 @@ $SACTD_SETTINGS = [];
 
 // Default values (used if database is unavailable or row missing)
 $defaults = [
-    'site_name'    => 'South Asian Centre for Teacher Development',
-    'site_short'   => 'SACTD',
-    'site_tagline' => 'UNESCO Category 2 Centre · Meepe, Sri Lanka',
-    'site_sub'     => 'Educational Research Center – UNESCO Category 2',
-    'site_phone'   => '+94 11 760 1357',
-    'site_phone_raw' => '+94117601357',
-    'site_email'   => 'info@sactd.edu.lk',
-    'site_fb'      => 'https://www.facebook.com/sactd.lk',
-    'site_address' => 'Meepe, Padukka, Sri Lanka',
-    'site_map'     => 'https://www.google.com/maps?q=Meepe,Padukka,Sri+Lanka',
-    'prospectus_url' => 'https://sactd.edu.lk/wp-content/uploads/2026/02/SACTD-Prospectus-2026.pdf',
+    'site_name'       => 'South Asian Centre for Teacher Development',
+    'site_short'      => 'SACTD',
+    'site_tagline'    => 'UNESCO Category 2 Centre · Meepe, Sri Lanka',
+    'site_sub'        => 'Educational Research Center – UNESCO Category 2',
+    'site_phone'      => '+94 11 760 1357',
+    'site_phone_raw'  => '+94117601357',
+    'site_email'      => 'info@sactd.edu.lk',
+    'site_fb'         => 'https://www.facebook.com/sactd.lk',
+    'site_facebook'   => 'https://www.facebook.com/sactd.lk',
+    'site_x'          => 'https://x.com/SACTD_LK',
+    'site_youtube'    => 'https://www.youtube.com/@southasiancentreforteacherdeve',
+    'site_instagram'  => 'https://www.instagram.com/sactd_lk/?hl=en',
+    'site_linkedin'   => 'https://www.linkedin.com/in/south-asian-centre-for-teacher-development-245248331/',
+    'site_address'    => 'South Asian Centre for Teacher Development, Meepe, Padukka, Sri Lanka',
+    'site_map'        => 'https://www.google.com/maps?q=Meepe,Padukka,Sri+Lanka',
+    'prospectus_url'  => 'https://sactd.edu.lk/wp-content/uploads/2026/02/SACTD-Prospectus-2026.pdf',
+    'site_logo'       => 'assets/img/logo.png',
+    'site_favicon'    => 'images/favicon.png',
+    'opening_hours'   => 'Monday to Friday: 8.30 am – 4.30 pm',
 ];
 
 if (isset($con) && !$con->connect_error) {
-    $settings_result = $con->query("SELECT * FROM site_settings WHERE id = 1 LIMIT 1");
-    if ($settings_result && $settings_result->num_rows > 0) {
-        $SACTD_SETTINGS = $settings_result->fetch_assoc();
+    $stmt_settings = $con->prepare("SELECT * FROM site_settings WHERE id = ? LIMIT 1");
+    if ($stmt_settings) {
+        $stmt_settings->bind_param("i", $id_setting);
+        $id_setting = 1;
+        $stmt_settings->execute();
+        $settings_result = $stmt_settings->get_result();
+        if ($settings_result && $settings_result->num_rows > 0) {
+            $SACTD_SETTINGS = $settings_result->fetch_assoc();
+        }
+        $stmt_settings->close();
     }
 }
 
@@ -53,25 +68,41 @@ $SITE_NAME      = $SACTD_SETTINGS['site_name'];
 $SITE_SHORT     = $SACTD_SETTINGS['site_short'];
 $SITE_TAGLINE   = $SACTD_SETTINGS['site_tagline'];
 $SITE_SUB       = $SACTD_SETTINGS['site_sub'];
-$SITE_PHONE     = $SACTD_SETTINGS['site_phone'];
-$SITE_PHONE_RAW = $SACTD_SETTINGS['site_phone_raw'];
-$SITE_EMAIL     = $SACTD_SETTINGS['site_email'];
-$SITE_FB        = $SACTD_SETTINGS['site_fb'];
-$SITE_ADDRESS   = $SACTD_SETTINGS['site_address'];
-$SITE_MAP       = $SACTD_SETTINGS['site_map'];
-$PROSPECTUS_URL = $SACTD_SETTINGS['prospectus_url'];
+$SITE_PHONE      = $SACTD_SETTINGS['site_phone'];
+$SITE_PHONE_RAW  = $SACTD_SETTINGS['site_phone_raw'];
+$SITE_EMAIL      = $SACTD_SETTINGS['site_email'];
+$SITE_FB         = $SACTD_SETTINGS['site_fb'];
+$SITE_FACEBOOK   = $SACTD_SETTINGS['site_facebook'];
+$SITE_X          = $SACTD_SETTINGS['site_x'];
+$SITE_YOUTUBE    = $SACTD_SETTINGS['site_youtube'];
+$SITE_INSTAGRAM  = $SACTD_SETTINGS['site_instagram'];
+$SITE_LINKEDIN   = $SACTD_SETTINGS['site_linkedin'];
+$SITE_ADDRESS    = $SACTD_SETTINGS['site_address'];
+$SITE_MAP        = $SACTD_SETTINGS['site_map'];
+$PROSPECTUS_URL  = $SACTD_SETTINGS['prospectus_url'];
+$SITE_LOGO_URL   = $SACTD_SETTINGS['site_logo'];
+$SITE_FAVICON    = $SACTD_SETTINGS['site_favicon'];
+$OPENING_HOURS   = $SACTD_SETTINGS['opening_hours'];
 
-if (!defined('SITE_NAME'))      define('SITE_NAME', $SITE_NAME);
-if (!defined('SITE_SHORT'))     define('SITE_SHORT', $SITE_SHORT);
-if (!defined('SITE_TAGLINE'))   define('SITE_TAGLINE', $SITE_TAGLINE);
-if (!defined('SITE_SUB'))       define('SITE_SUB', $SITE_SUB);
-if (!defined('SITE_PHONE'))     define('SITE_PHONE', $SITE_PHONE);
-if (!defined('SITE_PHONE_RAW')) define('SITE_PHONE_RAW', $SITE_PHONE_RAW);
-if (!defined('SITE_EMAIL'))     define('SITE_EMAIL', $SITE_EMAIL);
-if (!defined('SITE_FB'))        define('SITE_FB', $SITE_FB);
-if (!defined('SITE_ADDRESS'))   define('SITE_ADDRESS', $SITE_ADDRESS);
-if (!defined('SITE_MAP'))       define('SITE_MAP', $SITE_MAP);
-if (!defined('PROSPECTUS_URL')) define('PROSPECTUS_URL', $PROSPECTUS_URL);
+if (!defined('SITE_NAME'))       define('SITE_NAME', $SITE_NAME);
+if (!defined('SITE_SHORT'))      define('SITE_SHORT', $SITE_SHORT);
+if (!defined('SITE_TAGLINE'))    define('SITE_TAGLINE', $SITE_TAGLINE);
+if (!defined('SITE_SUB'))        define('SITE_SUB', $SITE_SUB);
+if (!defined('SITE_PHONE'))      define('SITE_PHONE', $SITE_PHONE);
+if (!defined('SITE_PHONE_RAW'))  define('SITE_PHONE_RAW', $SITE_PHONE_RAW);
+if (!defined('SITE_EMAIL'))      define('SITE_EMAIL', $SITE_EMAIL);
+if (!defined('SITE_FB'))         define('SITE_FB', $SITE_FB);
+if (!defined('SITE_FACEBOOK'))   define('SITE_FACEBOOK', $SITE_FACEBOOK);
+if (!defined('SITE_X'))          define('SITE_X', $SITE_X);
+if (!defined('SITE_YOUTUBE'))    define('SITE_YOUTUBE', $SITE_YOUTUBE);
+if (!defined('SITE_INSTAGRAM'))  define('SITE_INSTAGRAM', $SITE_INSTAGRAM);
+if (!defined('SITE_LINKEDIN'))   define('SITE_LINKEDIN', $SITE_LINKEDIN);
+if (!defined('SITE_ADDRESS'))    define('SITE_ADDRESS', $SITE_ADDRESS);
+if (!defined('SITE_MAP'))        define('SITE_MAP', $SITE_MAP);
+if (!defined('PROSPECTUS_URL'))  define('PROSPECTUS_URL', $PROSPECTUS_URL);
+if (!defined('SITE_LOGO_URL'))   define('SITE_LOGO_URL', $SITE_LOGO_URL);
+if (!defined('SITE_FAVICON'))    define('SITE_FAVICON', $SITE_FAVICON);
+if (!defined('OPENING_HOURS'))   define('OPENING_HOURS', $OPENING_HOURS);
 
 /* ------------------------------------------------------------------
  |  Branding assets
@@ -94,6 +125,31 @@ function url(string $path = ''): string
 function e(?string $value): string
 {
     return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+/** Generate a CSRF token for the current session. */
+function csrf_token(): string
+{
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    if (empty($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf_token'];
+}
+
+/** Verify a submitted CSRF token. Returns true if valid. */
+function csrf_verify(?string $token): bool
+{
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    $expected = $_SESSION['csrf_token'] ?? '';
+    if (empty($expected) || empty($token)) {
+        return false;
+    }
+    return hash_equals($expected, $token);
 }
 
 /** Return an asset path relative to the site root. */
@@ -319,6 +375,99 @@ function get_downloads(): array
 function get_site_logo(): string
 {
     return SITE_LOGO;
+}
+
+/**
+ * Fetch all active projects from the database.
+ * @return array
+ */
+function get_projects(): array
+{
+    global $con;
+    $projects = [];
+    if (isset($con) && !$con->connect_error) {
+        $result = $con->query("SELECT * FROM projects WHERE is_active = 1 ORDER BY sort_order ASC, id DESC");
+        if ($result) {
+            while ($row = $result->fetch_assoc()) {
+                $projects[] = $row;
+            }
+        }
+    }
+    return $projects;
+}
+
+/**
+ * Fetch a site page by slug.
+ * @return array|null
+ */
+function get_page(string $slug): ?array
+{
+    global $con;
+    if (isset($con) && !$con->connect_error) {
+        $stmt = $con->prepare("SELECT * FROM site_pages WHERE slug = ? AND is_active = 1 LIMIT 1");
+        if ($stmt) {
+            $stmt->bind_param("s", $slug);
+            $stmt->execute();
+            $result = $stmt->get_result();
+            $row = $result ? $result->fetch_assoc() : null;
+            $stmt->close();
+            return $row;
+        }
+    }
+    return null;
+}
+
+/**
+ * Save a contact inquiry to the database.
+ * @return bool
+ */
+function save_contact_inquiry(array $data): bool
+{
+    global $con;
+    if (!isset($con) || $con->connect_error) {
+        return false;
+    }
+    $stmt = $con->prepare(
+        "INSERT INTO contact_inquiries (name, email, phone, subject, message) VALUES (?, ?, ?, ?, ?)"
+    );
+    if (!$stmt) {
+        return false;
+    }
+    $stmt->bind_param(
+        "sssss",
+        $data['name'] ?? '',
+        $data['email'] ?? '',
+        $data['phone'] ?? '',
+        $data['subject'] ?? '',
+        $data['message'] ?? ''
+    );
+    $ok = $stmt->execute();
+    $stmt->close();
+    return $ok;
+}
+
+/**
+ * Fetch all unread contact inquiries.
+ * @return array
+ */
+function get_contact_inquiries(bool $unread_only = false): array
+{
+    global $con;
+    $inquiries = [];
+    if (isset($con) && !$con->connect_error) {
+        $sql = "SELECT * FROM contact_inquiries";
+        if ($unread_only) {
+            $sql .= " WHERE is_read = 0";
+        }
+        $sql .= " ORDER BY created_at DESC";
+        $result = $con->query($sql);
+        if ($result) {
+            while ($row = $result->fetch_assoc()) {
+                $inquiries[] = $row;
+            }
+        }
+    }
+    return $inquiries;
 }
 
 require_once __DIR__ . '/data.php';
