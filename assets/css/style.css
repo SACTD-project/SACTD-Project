@@ -226,6 +226,18 @@ input::placeholder, textarea::placeholder, select::placeholder { color: var(--mu
 .event-body h3 { margin: 0; font-size: 1.05rem; }
 .event-body p { color: var(--muted); font-size: .92rem; margin: 0; }
 
+/* ---------- Project cards (Recent Projects & Partnerships) ---------- */
+.project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 22px; }
+.project-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: .2s ease; }
+.project-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.project-thumb { position: relative; aspect-ratio: 16 / 9; background: var(--bg-alt); overflow: hidden; }
+.project-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.project-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.project-cats { display: inline-flex; align-items: center; gap: 6px; font-size: .75rem; font-weight: 700; color: var(--brand); letter-spacing: .02em; text-transform: uppercase; }
+.project-body h3 { margin: 0; font-size: 1.05rem; color: var(--ink); }
+.project-body p { color: var(--muted); font-size: .92rem; margin: 0; line-height: 1.5; }
+.project-body .link { margin-top: auto; font-weight: 600; font-size: .92rem; }
+
 /* ---------- Staff ---------- */
 .staff-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 22px; }
 .staff-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
