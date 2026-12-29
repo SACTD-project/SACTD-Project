@@ -115,6 +115,7 @@ $admin_initial = strtoupper(substr(trim($admin_display_name) ?: 'A', 0, 1));
     <title><?= htmlspecialchars($workspace_title, ENT_QUOTES, 'UTF-8') ?> | SACTD Admin</title>
     <link rel="icon" href="../../assets/img/logo.png" type="image/png">
     <script src="../js/Theme.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {

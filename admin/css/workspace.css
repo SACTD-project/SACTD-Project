@@ -529,7 +529,7 @@ a:hover {
 }
 
 /* ==========================================================================
-   Buttons (Compact, Sharp 2px radius: Primary, Default, Quiet, Danger)
+   Buttons (Compact, Sharp 2px radius: Primary, Success, Info, Quiet, Danger, Ghost)
    ========================================================================== */
 .aw-btn {
     display: inline-flex;
@@ -607,6 +607,41 @@ a:hover {
     background: var(--aw-danger-solid);
     border-color: var(--aw-danger-solid);
     color: var(--aw-danger-solid-ink);
+}
+
+/* Success button (green) */
+.aw-btn-success {
+    background: var(--aw-success-bg);
+    border-color: var(--aw-success-border);
+    color: var(--aw-success-text);
+}
+.aw-btn-success:hover {
+    background: color-mix(in srgb, var(--aw-success-text) 15%, transparent);
+    border-color: var(--aw-success-text);
+    color: var(--aw-success-text);
+}
+
+/* Info button (blue) */
+.aw-btn-info {
+    background: var(--aw-accent-soft);
+    border-color: var(--aw-accent);
+    color: var(--aw-accent);
+}
+.aw-btn-info:hover {
+    background: var(--aw-accent);
+    color: var(--aw-accent-ink);
+}
+
+/* Ghost button (subtle) */
+.aw-btn-ghost {
+    background: transparent;
+    border-color: var(--aw-border);
+    color: var(--aw-text-secondary);
+}
+.aw-btn-ghost:hover {
+    background: var(--aw-surface-alt);
+    border-color: var(--aw-border-strong);
+    color: var(--aw-text);
 }
 
 /* Theme toggle icons */
@@ -1373,6 +1408,103 @@ html.dark .aw-theme-icon-moon { display: none; }
     border-color: var(--aw-accent) !important;
     outline: none !important;
     box-shadow: 0 0 0 2px var(--aw-accent-ring) !important;
+}
+
+/* Override hardcoded Tailwind button colors used in legacy admin pages */
+.aw-content .bg-indigo-600,
+.aw-content .bg-indigo-700,
+.aw-content .bg-blue-500,
+.aw-content .bg-blue-600 {
+    background: var(--aw-accent) !important;
+    border-color: var(--aw-accent) !important;
+    color: var(--aw-accent-ink) !important;
+}
+.aw-content .bg-indigo-600:hover,
+.aw-content .bg-indigo-700:hover,
+.aw-content .bg-blue-500:hover,
+.aw-content .bg-blue-600:hover {
+    background: var(--aw-accent-hover) !important;
+    border-color: var(--aw-accent-hover) !important;
+    color: var(--aw-accent-ink) !important;
+}
+
+.aw-content .bg-red-500,
+.aw-content .bg-red-600 {
+    background: var(--aw-danger-solid) !important;
+    border-color: var(--aw-danger-solid) !important;
+    color: var(--aw-danger-solid-ink) !important;
+}
+.aw-content .bg-red-500:hover,
+.aw-content .bg-red-600:hover {
+    background: color-mix(in srgb, var(--aw-danger-solid) 85%, black) !important;
+    border-color: color-mix(in srgb, var(--aw-danger-solid) 85%, black) !important;
+    color: var(--aw-danger-solid-ink) !important;
+}
+
+.aw-content .bg-green-500,
+.aw-content .bg-green-600 {
+    background: var(--aw-success-text) !important;
+    border-color: var(--aw-success-text) !important;
+    color: #ffffff !important;
+}
+.aw-content .bg-green-500:hover,
+.aw-content .bg-green-600:hover {
+    background: color-mix(in srgb, var(--aw-success-text) 85%, black) !important;
+    border-color: color-mix(in srgb, var(--aw-success-text) 85%, black) !important;
+    color: #ffffff !important;
+}
+
+/* Override hardcoded text colors on buttons and links */
+.aw-content .text-white {
+    color: var(--aw-text) !important;
+}
+.aw-content .text-white:hover {
+    color: var(--aw-text) !important;
+}
+
+/* Buttons with text-white should use button-appropriate text color */
+.aw-content .bg-indigo-600.text-white,
+.aw-content .bg-indigo-700.text-white,
+.aw-content .bg-blue-500.text-white,
+.aw-content .bg-blue-600.text-white,
+.aw-content .bg-red-500.text-white,
+.aw-content .bg-red-600.text-white,
+.aw-content .bg-green-500.text-white,
+.aw-content .bg-green-600.text-white {
+    color: inherit !important;
+}
+
+/* Override hardcoded focus rings */
+.aw-content .focus\:ring-indigo-500:focus,
+.aw-content .focus:ring-indigo-500:focus,
+.aw-content .focus\:ring-blue-500:focus,
+.aw-content .focus:ring-blue-500:focus {
+    border-color: var(--aw-accent) !important;
+    box-shadow: 0 0 0 2px var(--aw-accent-ring) !important;
+    outline: none !important;
+}
+
+/* Override hardcoded text colors on buttons and links */
+.aw-content .text-white {
+    color: var(--aw-text) !important;
+}
+.aw-content .text-white:hover {
+    color: var(--aw-text) !important;
+}
+
+/* Override hardcoded borders */
+.aw-content .border-teal-500,
+.aw-content .border-gray-700,
+.aw-content .divide-gray-700 {
+    border-color: var(--aw-border) !important;
+}
+.aw-content .divide-gray-700 > :not([hidden]) ~ :not([hidden]) {
+    border-color: var(--aw-border) !important;
+}
+
+/* Table row hover override for hardcoded classes */
+.aw-content .hover\:bg-gray-750:hover {
+    background-color: var(--aw-accent-soft) !important;
 }
 
 /* ==========================================================================

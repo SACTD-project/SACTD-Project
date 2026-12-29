@@ -150,7 +150,7 @@ include __DIR__ . '/includes/header.php';
                         <img src="<?= e($event['image']) ?>" alt="<?= e(strip_tags($event['title'])) ?>" loading="lazy">
                     </div>
                     <div class="event-body">
-                        <span class="event-date"><?= e(nice_date($event['date'])) ?></span>
+                        <span class="event-date"><?= !empty($event['date']) ? e(nice_date($event['date'])) : 'Date not provided' ?></span>
                         <h3><?= $event['title'] ?></h3>
                         <p><?= e(excerpt(strip_tags($event['excerpt']), 120)) ?></p>
                         <a class="link" style="font-weight:600;" href="<?= e(url('pages/event.php?id=' . urlencode($event['id']))) ?>">Read more &rarr;</a>

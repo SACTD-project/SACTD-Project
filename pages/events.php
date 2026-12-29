@@ -3,7 +3,7 @@ define('SACTD_BASE', '../');
 require_once __DIR__ . '/../includes/config.php';
 
 $allEvents = $EVENTS;
-usort($allEvents, fn($a, $b) => strcmp($b['date'], $a['date']));
+usort($allEvents, fn($a, $b) => strcmp((string) $b['date'], (string) $a['date']));
 
 $PAGE_TITLE = 'Events';
 $PAGE_DESC  = 'Seminars, workshops, ceremonies and partnerships from SACTD and its regional network.';
@@ -26,7 +26,7 @@ include __DIR__ . '/../includes/header.php';
                         <img src="<?= e($event['image']) ?>" alt="<?= e(strip_tags($event['title'])) ?>" loading="lazy">
                     </div>
                     <div class="event-body">
-                        <span class="event-date"><?= e(nice_date($event['date'])) ?> &nbsp;&middot;&nbsp; <?= e($event['place']) ?></span>
+                        <span class="event-date"><?= !empty($event['date']) ? e(nice_date($event['date'])) : 'Date not provided' ?> &nbsp;&middot;&nbsp; <?= e($event['place']) ?></span>
                         <h3><?= $event['title'] ?></h3>
                         <p><?= e(excerpt(strip_tags($event['excerpt']), 150)) ?></p>
                         <a class="link" style="font-weight:600;margin-top:auto;" href="<?= e(url('pages/event.php?id=' . urlencode($event['id']))) ?>">Read more &rarr;</a>

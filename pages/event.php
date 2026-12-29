@@ -3,6 +3,10 @@ define('SACTD_BASE', '../');
 require_once __DIR__ . '/../includes/config.php';
 
 $id    = isset($_GET['id']) ? trim((string) $_GET['id']) : '';
+// Accept both raw database IDs (e.g. "1") and prefixed IDs (e.g. "evt_1")
+if ($id !== '' && !str_starts_with($id, 'evt_')) {
+    $id = 'evt_' . $id;
+}
 $event = $id !== '' ? find_event($id) : null;
 
 if (!$event) {
@@ -18,9 +22,10 @@ if (!$event) {
 $PAGE_TITLE = strip_tags($event['title']);
 $PAGE_DESC  = strip_tags($event['excerpt']);
 $ACTIVE     = 'events';
+$eventMeta  = (!empty($event['date']) ? e(nice_date($event['date'])) . ' &middot; ' : 'Date not provided &middot; ') . e($event['place']);
 $PAGE_HEAD  = page_banner(
     $event['title'],
-    e(nice_date($event['date'])) . ' &middot; ' . e($event['place']),
+    $eventMeta,
     [['Home', url('index.php')], ['Events', url('pages/events.php')], [excerpt(strip_tags($event['title']), 40), null]]
 );
 
@@ -31,10 +36,10 @@ include __DIR__ . '/../includes/header.php';
     <div class="container">
         <article class="article">
             <img class="cover" src="<?= e($event['image']) ?>" alt="<?= e(strip_tags($event['title'])) ?>">
-            <p class="crumbs" style="color:var(--muted);"><?= e(nice_date($event['date'])) ?> &nbsp;&middot;&nbsp; <?= e($event['place']) ?></p>
+            <p class="crumbs" style="color:var(--muted);"><?= !empty($event['date']) ? e(nice_date($event['date'])) : 'Date not provided' ?> &nbsp;&middot;&nbsp; <?= e($event['place']) ?></p>
             <div class="article-body">
                 <?php foreach ($event['body'] as $paragraph): ?>
-                    <p><?= $paragraph ?></p>
+                    <p><?= e($paragraph) ?></p>
                 <?php endforeach; ?>
             </div>
 

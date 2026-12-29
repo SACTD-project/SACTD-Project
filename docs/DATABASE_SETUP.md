@@ -18,3 +18,5 @@ Student application email uses these PHP runtime variables: MAIL_HOST (defaults 
 For an existing database whose course table does not have a category column, apply Detabase/migrations/20261203_add_course_category.sql once. The local database migration has already been applied; the two existing courses were assigned to category 1 (ICT).
 
 For the public-site repair on an existing local database, run php Detabase/migrations/20261204_public_site_repair.php once. It adds missing public tables and the optional course video column. Any seeded event, review, success story, or syllabus row is marked [DEMO] or [DEMO PREVIEW] and must be replaced or removed before publishing.
+
+Apply `Detabase/migrations/20261229_add_researchx_islamabad_event.sql` once to make event dates optional, add event locations, and publish the RESEARCHX gathering in Islamabad. The event is displayed without a date and uses the site's existing event image.

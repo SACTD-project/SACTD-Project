@@ -94,10 +94,10 @@ function load_events(): array
                     'id'      => 'evt_' . $row['id'],
                     'date'    => $row['event_date'],
                     'title'   => $row['title'],
-                    'place'   => 'SACTD, Meepe, Padukka, Sri Lanka',
+                    'place'   => $row['location'] ?? 'SACTD, Meepe, Padukka, Sri Lanka',
                     'image'   => resolve_media_url($row['main_image'] ?? '', 'events', 'img/event-1.jpg'),
                     'excerpt' => $row['description'],
-                    'body'    => [$row['description']],
+                    'body'    => preg_split('/\R{2,}/', trim($row['description'])) ?: [$row['description']],
                 ];
             }
         }
@@ -208,6 +208,6 @@ function recent_events(int $limit = 3): array
 {
     global $EVENTS;
     $events = $EVENTS;
-    usort($events, fn($a, $b) => strcmp($b['date'], $a['date']));
+    usort($events, fn($a, $b) => strcmp((string) $b['date'], (string) $a['date']));
     return array_slice($events, 0, $limit);
 }

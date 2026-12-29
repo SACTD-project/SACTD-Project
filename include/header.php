@@ -97,7 +97,7 @@ $christmas_nav_active = $site_seasonal_settings['active_season'] === 'christmas'
     <!--<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">-->
     <!-- Custom site styling -->
     <link rel="stylesheet" href="../css/event_style.css">
-    <script>try{document.documentElement.dataset.theme=localStorage.getItem("nvti-theme")==="dark"?"dark":"light";}catch(e){document.documentElement.dataset.theme="light";}</script>
+    <script>try{var t=localStorage.getItem("sactd-theme");if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}document.documentElement.dataset.theme=t;}catch(e){}</script>
     <link rel="stylesheet" href="../css/theme.css">
     <?php if (($site_seasonal_settings['active_season'] !== 'off' && (int)$site_seasonal_settings['animation_enabled'] === 1) || (int)$site_seasonal_settings['popup_enabled'] === 1): ?>
         <link rel="stylesheet" href="/css/seasonal-effects.css?v=<?php echo (int) @filemtime(__DIR__ . '/../css/seasonal-effects.css'); ?>">

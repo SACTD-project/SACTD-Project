@@ -81,7 +81,7 @@ $images = $result->fetch_all(MYSQLI_ASSOC);
         }
     </style>
 </head>
-<body class="text-gray-900 antialiased">
+<body class="antialiased">
 
 <div class="container mx-auto p-8">
 

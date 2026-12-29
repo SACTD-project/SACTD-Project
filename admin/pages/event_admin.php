@@ -92,12 +92,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['action']) && 
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['action']) && $_POST['action'] === 'update') {
     $eventId = (int)$_POST['event_id'];
     $title = mysqli_real_escape_string($con, trim($_POST['title'] ?? ''));
-    $event_date = mysqli_real_escape_string($con, trim($_POST['event_date'] ?? ''));
+    $eventDate = trim($_POST['event_date'] ?? '');
+    $eventDateSql = $eventDate === '' ? 'NULL' : "'" . mysqli_real_escape_string($con, $eventDate) . "'";
+    $location = mysqli_real_escape_string($con, trim($_POST['location'] ?? ''));
     $description = mysqli_real_escape_string($con, trim($_POST['description'] ?? ''));
     $is_visible = isset($_POST['is_visible']) ? (int)$_POST['is_visible'] : 1;
 
-    if (empty($title) || empty($event_date) || empty($description)) {
-        $message = "Please fill in all required fields (Title, Date, Description).";
+    if (empty($title) || empty($location) || empty($description)) {
+        $message = "Please fill in all required fields (Title, Location, Description).";
         $messageType = "error";
     } else {
         $selQuery = "SELECT * FROM events WHERE id = '$eventId'";
@@ -156,7 +158,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['action']) && 
 
             $updateSql = "UPDATE events SET 
                 title = '$title', 
-                event_date = '$event_date', 
+                event_date = $eventDateSql,
+                location = '$location',
                 description = '$description', 
                 main_image = '$mainImgEsc', 
                 sub_image1 = $sub1Esc, 
@@ -179,12 +182,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['action']) && 
 // 4. Handle Add Event
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['action']) && $_POST['action'] === 'add') {
     $title = mysqli_real_escape_string($con, trim($_POST['title'] ?? ''));
-    $event_date = mysqli_real_escape_string($con, trim($_POST['event_date'] ?? ''));
+    $eventDate = trim($_POST['event_date'] ?? '');
+    $eventDateSql = $eventDate === '' ? 'NULL' : "'" . mysqli_real_escape_string($con, $eventDate) . "'";
+    $location = mysqli_real_escape_string($con, trim($_POST['location'] ?? ''));
     $description = mysqli_real_escape_string($con, trim($_POST['description'] ?? ''));
     $is_visible = isset($_POST['is_visible']) ? (int)$_POST['is_visible'] : 1;
 
-    if (empty($title) || empty($event_date) || empty($description)) {
-        $message = "Please fill in all required fields (Title, Date, Description).";
+    if (empty($title) || empty($location) || empty($description)) {
+        $message = "Please fill in all required fields (Title, Location, Description).";
         $messageType = "error";
     } elseif (!isset($_FILES['main_image']) || $_FILES['main_image']['error'] !== UPLOAD_ERR_OK) {
         $message = "Please upload the main Big Image for this event.";
@@ -204,8 +209,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['action']) && 
             $sub2Esc = !empty($subImg2) ? "'" . mysqli_real_escape_string($con, $subImg2) . "'" : "NULL";
             $sub3Esc = !empty($subImg3) ? "'" . mysqli_real_escape_string($con, $subImg3) . "'" : "NULL";
 
-            $insertSql = "INSERT INTO events (title, event_date, description, main_image, sub_image1, sub_image2, sub_image3, is_visible) 
-                          VALUES ('$title', '$event_date', '$description', '$mainImgEsc', $sub1Esc, $sub2Esc, $sub3Esc, '$is_visible')";
+            $insertSql = "INSERT INTO events (title, event_date, location, description, main_image, sub_image1, sub_image2, sub_image3, is_visible) 
+                          VALUES ('$title', $eventDateSql, '$location', '$description', '$mainImgEsc', $sub1Esc, $sub2Esc, $sub3Esc, '$is_visible')";
 
             if (mysqli_query($con, $insertSql)) {
                 $message = "Event added successfully!";
@@ -326,14 +331,17 @@ $current_page = 'event_admin.php';
                         </thead>
                         <tbody class="divide-y divide-gray-200 text-sm">
                             <?php foreach ($allEvents as $ev): 
-                                $dateObj = new DateTime($ev['event_date']);
-                                $formattedDate = $dateObj->format('M d, Y');
+                                $formattedDate = !empty($ev['event_date'])
+                                    ? (new DateTime($ev['event_date']))->format('M d, Y')
+                                    : 'Date not provided';
                                 
                                 $mainImgUrl = (!empty($ev['main_image']) && file_exists($uploadDir . $ev['main_image'])) 
                                     ? '../upload/' . htmlspecialchars($ev['main_image']) 
                                     : ((!empty($ev['main_image']) && file_exists(__DIR__ . '/../../uploads/events/' . $ev['main_image']))
                                         ? '../../uploads/events/' . htmlspecialchars($ev['main_image'])
-                                        : 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=200&auto=format&fit=crop&q=80');
+                                        : (strpos($ev['main_image'], 'img/') === 0
+                                            ? '../../assets/' . htmlspecialchars($ev['main_image'])
+                                            : 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=200&auto=format&fit=crop&q=80'));
 
                                 // Count valid sub-images
                                 $subImgCount = 0;
@@ -348,6 +356,7 @@ $current_page = 'event_admin.php';
                                     'id' => $ev['id'],
                                     'title' => $ev['title'],
                                     'event_date' => $ev['event_date'],
+                                    'location' => $ev['location'],
                                     'description' => $ev['description'],
                                     'main_image' => $ev['main_image'],
                                     'sub_image1' => $ev['sub_image1'],
@@ -380,6 +389,7 @@ $current_page = 'event_admin.php';
                                         <p class="text-xs text-gray-600 line-clamp-2 leading-relaxed">
                                             <?php echo htmlspecialchars($ev['description']); ?>
                                         </p>
+                                        <p class="text-xs text-gray-500 mt-1"><?php echo htmlspecialchars($ev['location']); ?></p>
                                     </td>
 
                                     <!-- Sub Images Count -->
@@ -502,10 +512,9 @@ $current_page = 'event_admin.php';
                     <!-- Event Date -->
                     <div>
                         <label for="event_date" class="block text-sm font-semibold text-gray-700 mb-1.5">
-                            Event Date <span class="text-red-500">*</span>
+                            Event Date <span class="text-xs font-normal text-gray-500">(Optional)</span>
                         </label>
-                        <input type="date" id="event_date" name="event_date" required
-                               value="<?php echo date('Y-m-d'); ?>"
+                        <input type="date" id="event_date" name="event_date"
                                class="w-full rounded-lg border-gray-300 shadow-xs focus:border-red-600 focus:ring-red-600 text-sm p-3 border">
                     </div>
 
@@ -520,6 +529,15 @@ $current_page = 'event_admin.php';
                             <option value="0">Hidden from Website (Draft / Private)</option>
                         </select>
                     </div>
+                </div>
+
+                <div>
+                    <label for="location" class="block text-sm font-semibold text-gray-700 mb-1.5">
+                        Location <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="location" name="location" required
+                           placeholder="e.g. Islamabad, Pakistan"
+                           class="w-full rounded-lg border-gray-300 shadow-xs focus:border-red-600 focus:ring-red-600 text-sm p-3 border">
                 </div>
 
                 <!-- Description -->
@@ -619,7 +637,6 @@ $current_page = 'event_admin.php';
             formAction.value = 'add';
             eventIdInput.value = '';
             eventForm.reset();
-            document.getElementById('event_date').value = new Date().toISOString().split('T')[0];
             isVisibleSelect.value = '1';
 
             mainImageInput.required = true;
@@ -646,6 +663,7 @@ $current_page = 'event_admin.php';
             
             document.getElementById('title').value = event.title || '';
             document.getElementById('event_date').value = event.event_date || '';
+            document.getElementById('location').value = event.location || '';
             document.getElementById('description').value = event.description || '';
             isVisibleSelect.value = (event.is_visible !== undefined) ? event.is_visible : '1';
 
@@ -658,7 +676,9 @@ $current_page = 'event_admin.php';
             const mainContainer = document.getElementById('mainImgPreviewContainer');
             const mainPreview = document.getElementById('mainImgPreview');
             if (event.main_image) {
-                mainPreview.src = '../upload/' + event.main_image;
+                mainPreview.src = event.main_image.startsWith('img/')
+                    ? '../../assets/' + event.main_image
+                    : '../upload/' + event.main_image;
                 mainContainer.classList.remove('hidden');
             } else {
                 mainContainer.classList.add('hidden');

@@ -2,9 +2,10 @@
         max-width: 600px;
         margin: 50px auto;
         padding: 30px;
-        background: #fff;
-        border-radius: 10px;
-        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        background: var(--aw-surface);
+        border: 1px solid var(--aw-border);
+        border-radius: var(--aw-radius-md);
+        box-shadow: none;
     }
 
     .register-header {
@@ -35,22 +36,24 @@
         display: block;
         margin-bottom: 5px;
         font-weight: bold;
-        color: #333;
+        color: var(--aw-text-secondary);
     }
 
     .form-group input,
     .form-group select {
         width: 100%;
         padding: 12px;
-        border: 2px solid #ddd;
-        border-radius: 5px;
+        border: 2px solid var(--aw-border);
+        border-radius: var(--aw-radius);
         font-size: 16px;
         box-sizing: border-box;
+        background: var(--aw-surface);
+        color: var(--aw-text);
     }
 
     .form-group input:focus,
     .form-group select:focus {
-        border-color: #007bff;
+        border-color: var(--aw-accent);
         outline: none;
     }
 
@@ -65,39 +68,44 @@
         align-items: center;
         font-weight: normal;
         cursor: pointer;
+        color: var(--aw-text);
     }
 
     .radio-group input[type="radio"] {
         width: auto;
         margin-right: 8px;
+        accent-color: var(--aw-accent);
     }
 
     .file-input {
-        border: 2px dashed #ddd;
+        border: 2px dashed var(--aw-border);
         padding: 20px;
         text-align: center;
         cursor: pointer;
-        border-radius: 5px;
+        border-radius: var(--aw-radius);
+        background: var(--aw-surface-alt);
+        color: var(--aw-text-secondary);
     }
 
     .file-input:hover {
-        border-color: #007bff;
+        border-color: var(--aw-accent);
     }
 
     .btn-register {
         width: 100%;
         padding: 12px;
-        background: #28a745;
-        color: white;
+        background: var(--aw-danger-solid);
         border: none;
-        border-radius: 5px;
+        border-radius: var(--aw-radius);
         font-size: 16px;
+        color: var(--aw-danger-solid-ink);
         cursor: pointer;
         margin-bottom: 15px;
     }
 
     .btn-register:hover {
-        background: #218838;
+        background: var(--aw-danger-solid);
+        opacity: 0.9;
     }
 
     .login-link {
@@ -106,20 +114,20 @@
     }
 
     .login-link a {
-        color: #007bff;
+        color: var(--aw-accent);
         text-decoration: none;
     }
 
     .alert {
         padding: 10px;
         margin-bottom: 20px;
-        border-radius: 5px;
+        border-radius: var(--aw-radius);
     }
 
     .alert-error {
-        background: #f8d7da;
-        color: #721c24;
-        border: 1px solid #f5c6cb;
+        background: var(--aw-danger-bg);
+        color: var(--aw-danger-text);
+        border: 1px solid var(--aw-danger-border);
     }
 
     #course_section {
