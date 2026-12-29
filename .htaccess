@@ -1,0 +1,20 @@
+# Disable directory browsing
+Options -Indexes
+
+# Block direct access to sensitive directories (keep .well-known open for AutoSSL)
+RedirectMatch 403 ^/(Detabase|scripts|docs|storage|\.git)(/|$)
+
+# Block direct access to internal helper scripts and logs
+RedirectMatch 403 ^/(run_migration\.php|error_log)$
+RedirectMatch 403 (^|/)error_log$
+
+# Block direct access to sensitive dotfiles (allow .well-known)
+<FilesMatch "^(\.env(\..*)?|\.cpanel\.yml|\.gitignore|\.gitattributes|\.htaccess)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

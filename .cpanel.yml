@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/dhanesha/sactd.dhaneshadistributors.site/
+    - /bin/bash scripts/deploy.sh "$DEPLOYPATH"
