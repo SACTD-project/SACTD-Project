@@ -1,13 +1,43 @@
 <?php
+if (!function_exists('sactd_env')) {
+    function sactd_env(string $key, ?string $default = null): ?string
+    {
+        if (array_key_exists($key, $_ENV) && $_ENV[$key] !== null) {
+            return (string) $_ENV[$key];
+        }
+        if (array_key_exists($key, $_SERVER) && is_scalar($_SERVER[$key])) {
+            return (string) $_SERVER[$key];
+        }
+        if (function_exists('getenv')) {
+            $value = getenv($key);
+            if ($value !== false) {
+                return (string) $value;
+            }
+        }
+        return $default;
+    }
+}
+
 // Load environment variables from project root .env file if present.
 // Existing server/runtime environment variables take precedence.
 $envFile = dirname(__DIR__) . '/.env';
 if (is_file($envFile) && is_readable($envFile)) {
     $lines = file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
     if ($lines !== false) {
+        $canPutenv = function_exists('putenv');
+        $canGetenv = function_exists('getenv');
         foreach ($lines as $line) {
+            if (strncmp($line, "\xEF\xBB\xBF", 3) === 0) {
+                $line = substr($line, 3);
+            }
             $line = trim($line);
-            if ($line === '' || $line[0] === '#' || strpos($line, '=') === false) {
+            if ($line === '' || $line[0] === '#') {
+                continue;
+            }
+            if (stripos($line, 'export ') === 0) {
+                $line = ltrim(substr($line, 7));
+            }
+            if (strpos($line, '=') === false) {
                 continue;
             }
             [$key, $value] = explode('=', $line, 2);
@@ -16,34 +46,41 @@ if (is_file($envFile) && is_readable($envFile)) {
             if ($key === '') {
                 continue;
             }
+            $len = strlen($value);
             if (
-                strlen($value) >= 2 &&
-                (($value[0] === '"' && $value[strlen($value) - 1] === '"') ||
-                 ($value[0] === "'" && $value[strlen($value) - 1] === "'"))
+                $len >= 2 &&
+                (($value[0] === '"' && $value[$len - 1] === '"') ||
+                 ($value[0] === "'" && $value[$len - 1] === "'"))
             ) {
                 $value = substr($value, 1, -1);
             }
-            if (getenv($key) === false) {
-                putenv("$key=$value");
+            $alreadySet = array_key_exists($key, $_ENV)
+                || array_key_exists($key, $_SERVER)
+                || ($canGetenv && getenv($key) !== false);
+            if (!$alreadySet) {
                 $_ENV[$key] = $value;
                 $_SERVER[$key] = $value;
+                if ($canPutenv) {
+                    @putenv("$key=$value");
+                }
             }
         }
     }
 }
 
 // Configure DB_HOST, DB_USER, DB_PASSWORD and DB_NAME in .env or the PHP runtime.
-$servername = getenv('DB_HOST') ?: 'localhost';
-$username = getenv('DB_USER') ?: 'root';
-$password = getenv('DB_PASSWORD');
-$dbname = getenv('DB_NAME') ?: '';
-
-if ($password === false) {
-    $password = '';
-}
+$servername = sactd_env('DB_HOST');
+$servername = ($servername !== null && $servername !== '') ? $servername : 'localhost';
+$username = sactd_env('DB_USER');
+$username = ($username !== null && $username !== '') ? $username : 'root';
+$password = sactd_env('DB_PASSWORD', '');
+$dbname = sactd_env('DB_NAME', '');
 
 if ($dbname === '') {
-    error_log('Database configuration error: DB_NAME is not set.');
+    $envStatus = is_file($envFile)
+        ? (is_readable($envFile) ? 'present and readable' : 'present but not readable')
+        : 'not found';
+    error_log('Database configuration error: DB_NAME is not set (.env ' . $envStatus . ' at ' . $envFile . ').');
     if (PHP_SAPI === 'cli') {
         fwrite(STDERR, "Database configuration error: DB_NAME is not set in .env or environment.\n");
         exit(1);

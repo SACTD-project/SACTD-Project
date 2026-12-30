@@ -49,6 +49,23 @@ function has_executable_sql(string $sql): bool
     return trim((string) $stripped) !== '';
 }
 
+function migrate_env(string $key, ?string $default = null): ?string
+{
+    if (array_key_exists($key, $_ENV) && $_ENV[$key] !== null) {
+        return (string) $_ENV[$key];
+    }
+    if (array_key_exists($key, $_SERVER) && is_scalar($_SERVER[$key])) {
+        return (string) $_SERVER[$key];
+    }
+    if (function_exists('getenv')) {
+        $value = getenv($key);
+        if ($value !== false) {
+            return (string) $value;
+        }
+    }
+    return $default;
+}
+
 function load_env_file(string $envFile): void
 {
     if (!is_file($envFile) || !is_readable($envFile)) {
@@ -58,9 +75,20 @@ function load_env_file(string $envFile): void
     if ($lines === false) {
         return;
     }
+    $canPutenv = function_exists('putenv');
+    $canGetenv = function_exists('getenv');
     foreach ($lines as $line) {
+        if (strncmp($line, "\xEF\xBB\xBF", 3) === 0) {
+            $line = substr($line, 3);
+        }
         $line = trim($line);
-        if ($line === '' || $line[0] === '#' || strpos($line, '=') === false) {
+        if ($line === '' || $line[0] === '#') {
+            continue;
+        }
+        if (stripos($line, 'export ') === 0) {
+            $line = ltrim(substr($line, 7));
+        }
+        if (strpos($line, '=') === false) {
             continue;
         }
         [$key, $value] = explode('=', $line, 2);
@@ -77,10 +105,15 @@ function load_env_file(string $envFile): void
         ) {
             $value = substr($value, 1, -1);
         }
-        if (getenv($key) === false) {
-            putenv("$key=$value");
+        $alreadySet = array_key_exists($key, $_ENV)
+            || array_key_exists($key, $_SERVER)
+            || ($canGetenv && getenv($key) !== false);
+        if (!$alreadySet) {
             $_ENV[$key] = $value;
             $_SERVER[$key] = $value;
+            if ($canPutenv) {
+                @putenv("$key=$value");
+            }
         }
     }
 }
@@ -132,14 +165,12 @@ if (!is_dir($migrationsDir)) {
 
 load_env_file($envFile);
 
-$dbHost = getenv('DB_HOST') ?: 'localhost';
-$dbUser = getenv('DB_USER') ?: 'root';
-$dbPass = getenv('DB_PASSWORD');
-$dbName = getenv('DB_NAME') ?: '';
-
-if ($dbPass === false) {
-    $dbPass = '';
-}
+$dbHost = migrate_env('DB_HOST');
+$dbHost = ($dbHost !== null && $dbHost !== '') ? $dbHost : 'localhost';
+$dbUser = migrate_env('DB_USER');
+$dbUser = ($dbUser !== null && $dbUser !== '') ? $dbUser : 'root';
+$dbPass = migrate_env('DB_PASSWORD', '');
+$dbName = migrate_env('DB_NAME', '');
 
 if ($dbName === '') {
     fwrite(STDERR, "[migrate] ERROR: DB_NAME is not set in $envFile or environment.\n");
